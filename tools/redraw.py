@@ -94,5 +94,6 @@ R["t7-s10"]=head(470,436,"Máximo beneficio: el precio corta al CMg creciente en
 
 exec(open(os.path.join(HERE,'redraw6.py')).read())
 exec(open(os.path.join(HERE,'redraw_rest.py')).read())
+exec(open(os.path.join(HERE,'redraw_t1.py')).read())
 json.dump(R,open(OUT,'w'),ensure_ascii=False)
 print(list(R))
