@@ -1,0 +1,76 @@
+<template id="tema-6">
+<h2>Tema 6 · Producción y costos</h2>
+<p class="intro">En el Tema 3 la oferta aparecía como una curva dada. Este tema muestra de dónde sale: de cómo produce la empresa y de cuánto le cuesta. La pieza central es la ley de rendimientos decrecientes, que explica la forma de las curvas de producción, la de los costos y, al final, la de la oferta.</p>
+
+<h3 id="s-funcion">La función de producción</h3>
+<p>Toda empresa se hace dos preguntas: qué cantidad producir para maximizar sus beneficios y cómo combinar los factores para lograrlo. La <i class="k">“función de producción”</i> es la relación matemática que indica la <b>cantidad máxima de producto</b> que se puede obtener con distintas combinaciones de factores. Para simplificar se usan dos factores, el trabajo (L) y el capital (K):</p>
+<div class="eq"><div>q = f (L, K)</div></div>
+<p>Que sea la cantidad <b>máxima</b> quiere decir que la función supone <i class="k">“eficiencia técnica”</i>: no se desperdician recursos. Una técnica es técnicamente más eficiente que otra si produce más con los mismos recursos o lo mismo con menos recursos. Pero suele haber varias técnicas técnicamente eficientes, unas con más trabajadores y otras con más máquinas. Para elegir entre ellas hace falta la <i class="k">“eficiencia económica”</i>: la empresa elige la técnica <b>más barata</b>, y para saberlo multiplica la cantidad de cada factor por su precio.</p>
+
+<h3 id="s-plazos">Corto y largo plazo</h3>
+<p>La empresa no puede cambiar todos sus factores con la misma rapidez. Contratar trabajadores es rápido, pero construir una planta nueva lleva tiempo. Esto define dos plazos, que no son una cantidad de meses o años sino una situación:</p>
+<ul>
+<li><b>Corto plazo</b>: hay factores fijos (el capital, la planta) y factores variables (el trabajo). La empresa ajusta la producción cambiando sólo los variables. Acá se estudia la productividad de un factor variable.</li>
+<li><b>Largo plazo</b>: es un período suficientemente largo para que todos los factores sean variables. Acá se estudian los rendimientos a escala, qué pasa si cambian todos los factores en la misma proporción.</li>
+</ul>
+
+<h3 id="s-ley">La ley de rendimientos decrecientes</h3>
+<p>En el corto plazo, con el capital fijo, la empresa aumenta la producción agregando trabajadores. La <i class="k">“ley de rendimientos decrecientes”</i> dice que si se produce con un factor fijo y se van agregando unidades sucesivas del factor variable, <b>llega un momento a partir del cual los incrementos de producción son cada vez menores</b>. El porqué es que cada trabajador nuevo tiene menos máquinas y menos espacio para trabajar.</p>
+<p>Para medirlo se usan dos productividades del trabajo:</p>
+<div class="eq"><div>Productividad media: PMe = X / L = PT / L</div><div>Productividad marginal: PMg = ΔX / ΔL = dPT / dL</div></div>
+<p>La <i class="k">“productividad media”</i> es lo que produce en promedio cada trabajador. La <i class="k">“productividad marginal”</i> es lo que aporta el último trabajador contratado. Mientras la productividad marginal es creciente, cada trabajador aporta más que el anterior (rendimientos crecientes). Si es constante, cada uno aporta lo mismo. Cuando empieza a decrecer, cada uno aporta menos que el anterior: ahí actúa la ley.</p>
+<p>La tabla de la cátedra lo muestra con números. Un trabajador produce 50, el segundo agrega 40, el tercero 30, y así hasta el sexto, que agrega sólo 5:</p>
+<div class="tbl"><table>
+<thead><tr><th>Trabajadores</th><th>Producción</th><th>Producto marginal</th><th>Costo de la fábrica</th><th>Costo de los trabajadores</th><th>Costo total</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td></td><td>$30</td><td>$0</td><td>$30</td></tr>
+<tr><td>1</td><td>50</td><td>50</td><td>$30</td><td>$10</td><td>$40</td></tr>
+<tr><td>2</td><td>90</td><td>40</td><td>$30</td><td>$20</td><td>$50</td></tr>
+<tr><td>3</td><td>120</td><td>30</td><td>$30</td><td>$30</td><td>$60</td></tr>
+<tr><td>4</td><td>140</td><td>20</td><td>$30</td><td>$40</td><td>$70</td></tr>
+<tr><td>5</td><td>150</td><td>10</td><td>$30</td><td>$50</td><td>$80</td></tr>
+<tr><td>6</td><td>155</td><td>5</td><td>$30</td><td>$60</td><td>$90</td></tr>
+</tbody></table></div>
+<p>Fijate cómo los costos ya se ven en la misma tabla. Cada trabajador cuesta $10, pero produce cada vez menos, así que cada unidad extra de producto cuesta cada vez más. Esa es la conexión entre producción y costos que desarrollamos más abajo.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 22</p><img src="img/t6-s22.png" alt="Producto total que crece primero rápido y después cada vez más lento hasta caer, y producto marginal que sube, llega a un máximo y baja hasta hacerse negativo"></div>
+
+<h3 id="s-etapas">Óptimo técnico y máximo técnico</h3>
+<p>Las tres curvas, producto total (PT), medio (PMe) y marginal (PMg), están conectadas, y la cátedra marca tres puntos clave:</p>
+<ul>
+<li><b>Punto A, inflexión</b>: hasta acá el producto total crece cada vez más rápido. En A la productividad marginal llega a su máximo y empieza a decrecer: comienza a operar la ley de rendimientos decrecientes.</li>
+<li><b>Punto B, <i class="k">“óptimo técnico”</i></b>: es la cantidad de trabajo para la que la productividad media es máxima. Ahí la productividad marginal corta a la media en su máximo. Gráficamente, se encuentra trazando una recta desde el origen que sea tangente a la curva de producto total.</li>
+<li><b>Punto C, <i class="k">“máximo técnico”</i></b>: es la cantidad de trabajo para la que el producto total es máximo. Ahí la productividad marginal es cero, porque el producto total deja de crecer.</li>
+</ul>
+<div class="fig"><p class="src">Cátedra · diapositiva 23</p><img src="img/t6-s23.png" alt="Arriba el producto total con los puntos A de inflexión, B y C de máximo técnico; abajo el producto medio y el marginal, que se cortan en el óptimo técnico"></div>
+<p>¿Por qué la marginal corta a la media en su máximo? Es una regla de promedios: si el último trabajador produce más que el promedio, sube el promedio; si produce menos, lo baja. Entonces la media crece mientras la marginal está por encima y empieza a caer cuando la marginal pasa por debajo.</p>
+<p>Esto define tres etapas de producción. En la primera, de alta productividad, conviene agregar trabajadores porque cada uno sube el promedio. En la segunda, de retornos decrecientes, cada trabajador aporta menos pero todavía suma, y es la zona en la que conviene que trabaje la empresa. En la tercera, de retornos negativos, más trabajadores disminuyen la producción total, y nunca conviene estar ahí.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 17</p><img src="img/t6-s17.png" alt="Curva de salida total con tres zonas: alta productividad, retornos decrecientes y retornos negativos"></div>
+
+<h3 id="s-costos">Los costos de corto plazo</h3>
+<p>En el corto plazo los costos se dividen según dependan o no de la cantidad producida:</p>
+<div class="eq"><div>Costo total = Costo fijo + Costo variable</div></div>
+<p>El <i class="k">“costo fijo”</i> (CF) no varía con el nivel de producción, como el alquiler de la planta. El <i class="k">“costo variable”</i> (CV) sí varía, como los sueldos de producción y los insumos. Si dividimos todo por la cantidad producida obtenemos los costos promedio, y la cátedra suma el más importante, el marginal:</p>
+<div class="tbl"><table>
+<thead><tr><th>Tipo de costo</th><th>Definición</th><th>Cálculo</th></tr></thead>
+<tbody>
+<tr><td>Costo fijo (CF)</td><td>No depende de la cantidad producida</td><td>CF = v · K̄</td></tr>
+<tr><td>Costo variable (CV)</td><td>Depende de la cantidad producida</td><td>CV = w · L</td></tr>
+<tr><td>Costo total (CT)</td><td>Valor total de los factores utilizados</td><td>CT = CF + CV</td></tr>
+<tr><td>Costo total medio (CTMe)</td><td>Costo promedio de cada unidad</td><td>CTMe = CT / X</td></tr>
+<tr><td>Costo variable medio (CVMe)</td><td>Costo variable promedio de cada unidad</td><td>CVMe = CV / X</td></tr>
+<tr><td>Costo fijo medio (CFMe)</td><td>Costo fijo promedio de cada unidad</td><td>CFMe = CF / X</td></tr>
+<tr><td>Costo marginal (CMg)</td><td>Lo que aumenta el costo al producir una unidad más, o lo que cuesta la última</td><td>CMg = ΔCT / ΔX = ΔCV / ΔX</td></tr>
+</tbody></table></div>
+<p>Donde v es el precio del capital y w el precio del trabajo (el salario). La cátedra subraya una definición “muy importante”: el costo total medio dice cuánto cuesta una unidad típica, pero no cuánto cambia el costo si producimos una más. Eso lo dice el <i class="k">“costo marginal”</i>. Y como el CF no cambia al producir más, el aumento del costo total es igual al aumento del costo variable.</p>
+<p>Las curvas tienen formas características. El CFMe baja siempre, porque el mismo costo fijo se reparte entre más unidades. El CVMe y el CTMe tienen forma de U. El CMg primero baja y después sube, y corta al CVMe y al CTMe <b>en sus mínimos</b>, por la misma regla de promedios que vimos con las productividades.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 30</p><img src="img/t6-s30.png" alt="Curvas de costo total promedio, costo variable promedio y costo fijo promedio con el costo marginal cortando a las dos primeras en su mínimo"></div>
+
+<h3 id="s-relacion">La relación entre productividad y costos</h3>
+<p>Acá se juntan las dos mitades del tema. Si el trabajo es el único factor variable y cada trabajador cuesta w, la cátedra lo deriva así:</p>
+<div class="eq"><div>CVMe = CV / X = w·L / X = w / (X/L) = w / PMe</div><div>CMg = ΔCV / ΔX = w·ΔL / ΔX = w / PMg</div></div>
+<p>Las productividades están en el denominador, entonces los costos se mueven <b>al revés</b> que las productividades. Mientras la productividad marginal crece, el costo marginal baja. Cuando empieza a operar la ley de rendimientos decrecientes y la productividad marginal cae, el costo marginal empieza a subir. Del mismo modo, donde la productividad media es máxima (el óptimo técnico), el costo variable medio es mínimo.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 34</p><img src="img/t6-s34.png" alt="Producto marginal con forma de campana y costo marginal con forma de U, en espejo"></div>
+<div class="fig"><p class="src">Cátedra · diapositiva 36</p><img src="img/t6-s36.png" alt="El mínimo del costo marginal corresponde al máximo del producto marginal, y el mínimo del CVP al máximo del producto promedio"></div>
+<p>La cadena completa llega hasta la oferta. Como la oferta de una empresa competitiva es la parte ascendente de su curva de costo marginal (lo vemos en el Tema 7), todo lo que cambie la productividad cambia la oferta. Si hay un <b>cambio tecnológico</b>, la curva de producto marginal se desplaza hacia arriba (1), la de costo marginal hacia abajo (2) y la oferta hacia la derecha (3). Si en cambio suben los precios de los factores, el costo marginal se desplaza hacia arriba y la oferta hacia la izquierda.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 37</p><img src="img/t6-s37.png" alt="Un cambio tecnológico sube el producto marginal, baja el costo marginal y desplaza la oferta hacia la derecha"></div>
+</template>

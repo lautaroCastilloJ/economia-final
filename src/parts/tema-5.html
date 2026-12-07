@@ -1,0 +1,96 @@
+<template id="tema-5">
+<h2>Tema 5 · Elasticidad</h2>
+<p class="intro">En el Tema 3 vimos hacia dónde se mueve la cantidad cuando cambia el precio: si el precio sube, se compra menos. La elasticidad responde la pregunta siguiente, que es la que importa para decidir: cuánto menos. Con eso podemos saber, por ejemplo, si a un vendedor le conviene subir o bajar el precio.</p>
+
+<h3 id="s-concepto">Qué es la elasticidad</h3>
+<p>En física, la elasticidad es la capacidad de un objeto de recuperar su forma después de deformarse. En economía es la <b>propensión de una variable a modificarse cuando cambia otra</b> que la determina. Hay cuatro que estudia la cátedra: la <i class="k">“elasticidad precio”</i> de la demanda, la <i class="k">“elasticidad cruzada”</i>, la <i class="k">“elasticidad renta”</i> y la elasticidad de la oferta.</p>
+<p>La <i class="k">“elasticidad precio de la demanda”</i> (Ep) mide cuánto varía la cantidad demandada de un bien ante una variación de su precio, ceteris paribus. Es una medida de <b>sensibilidad</b>. El ejemplo de la cátedra parte de tres demandas en las que, a $2, se consumen 10 unidades, y el precio cae 50% a $1. En la primera la cantidad sube 100% (de 10 a 20): la demanda es <b>elástica</b>. En la segunda sube 50% (de 10 a 15): tiene <b>elasticidad unitaria</b>. En la tercera sube 25% (de 10 a 12,5): es <b>inelástica</b>. El precio cambió igual en los tres casos; lo que cambia es la respuesta de los consumidores.</p>
+
+<h3 id="s-formula">Cómo se calcula</h3>
+<p>Una primera idea sería dividir el cambio de la cantidad por el cambio del precio, ΔXd / ΔPx. Pero eso tiene un problema: compara unidades distintas (kilos contra pesos), así que el resultado cambia si medimos en gramos o en dólares. Por eso se usan <b>variaciones porcentuales</b>, que no tienen unidad:</p>
+<div class="eq"><div>Ep = Δ%Xd / Δ%Px = (ΔXd / Xd) / (ΔPx / Px) = (ΔXd / ΔPx) · (Px / Xd)</div></div>
+<p>El ejemplo 1 de la cátedra usa la demanda Qx = 250 − 2Px. Al pasar de Px = 100 (Qx = 50) a Px = 102 (Qx = 46), la cantidad cae 8% y el precio sube 2%, entonces Ep = −8% / 2% = −4. Con la otra forma da lo mismo: (−4 / 2) · (100 / 50) = −4.</p>
+<p>Queda un problema: ¿qué precio y qué cantidad usamos, los de antes o los de después? Si vamos de A a B usamos P0/X0, y si vamos de B a A usamos P1/X1, y el resultado cambia. Hay dos soluciones. La <i class="k">“elasticidad arco”</i> usa el promedio de los dos precios y de las dos cantidades:</p>
+<div class="eq"><div>Ep (arco) = (ΔXd / ΔPx) · [(P0 + P1) / 2] / [(X0 + X1) / 2]</div></div>
+<p>La <i class="k">“elasticidad punto”</i> calcula la elasticidad en un único punto, usando la derivada (la pendiente de la curva en ese punto):</p>
+<div class="eq"><div>Ep = (dXd / dPx) · (P0 / X0)</div></div>
+<p>El ejemplo de la cátedra es la demanda que va de un precio de 100 a una cantidad de 100 (X = 100 − P, con pendiente −1). En el punto A, con P = 75 y X = 25, la elasticidad es Ep = (−1) · 75/25 = −3.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 15</p><img src="img/t5-s15.png" alt="Demanda lineal de precio 100 a cantidad 100 con el punto A en precio 75 y cantidad 25"></div>
+<p>El signo siempre sale negativo porque la demanda es decreciente, por eso se usa el valor absoluto. Un |Ep| = 3 se lee así: si el precio baja 1%, la cantidad demandada sube 3%, o sea que la cantidad reacciona tres veces más rápido que el precio.</p>
+<div class="tbl"><table>
+<thead><tr><th>Resultado</th><th>Significa que</th><th>La demanda es</th></tr></thead>
+<tbody>
+<tr><td>|Ep| &gt; 1</td><td>La cantidad varía en mayor % que el precio</td><td>Elástica</td></tr>
+<tr><td>|Ep| &lt; 1</td><td>La cantidad varía en menor % que el precio</td><td>Inelástica</td></tr>
+<tr><td>|Ep| = 1</td><td>Las dos varían en el mismo %</td><td>De elasticidad unitaria</td></tr>
+<tr><td>Ep = 0</td><td>La cantidad no cambia aunque cambie el precio</td><td>Perfectamente inelástica (vertical)</td></tr>
+<tr><td>Ep = ∞</td><td>Sólo hay demanda a un precio; a otro precio la cantidad es nula o infinita</td><td>Perfectamente elástica (horizontal)</td></tr>
+</tbody></table></div>
+<div class="fig"><p class="src">Cátedra · diapositiva 17</p><img src="img/t5-s17.png" alt="Dos casos extremos: demanda vertical con elasticidad cero y demanda horizontal con elasticidad infinita"></div>
+<p>Los ejemplos de la cátedra para los extremos: casi perfectamente inelásticas son el agua y la insulina, que se siguen comprando aunque suban mucho. Muy elásticas son el teatro o el cine, que no son de primera necesidad, y los puestos de comida callejera, porque si uno sube el precio nos vamos al de al lado.</p>
+
+<h3 id="s-determinantes">De qué depende</h3>
+<p>Los <i class="k">“determinantes de la elasticidad”</i> según la cátedra son cinco:</p>
+<ul>
+<li><b>Tipo de producto</b>: los bienes de primera necesidad son inelásticos, porque no podemos dejar de comprarlos, y los de lujo son elásticos.</li>
+<li><b>Cantidad de productos sustitutivos</b>: cuantos más sustitutos tiene un bien, más fácil es reemplazarlo si sube, y más elástica es su demanda.</li>
+<li><b>Proporción de la renta que representa el bien</b>: si pesa poco en el presupuesto (la sal), una suba casi no se nota y la demanda es inelástica; si pesa mucho (un auto), es elástica.</li>
+<li><b>El horizonte temporal</b>: en el corto plazo cuesta adaptarse, pero con más tiempo encontramos alternativas, así que la demanda es más elástica en el largo plazo.</li>
+<li><b>Productos adictivos</b>: el hábito o la adicción hacen la demanda inelástica, como pasa con el tabaco o las drogas.</li>
+</ul>
+
+<h3 id="s-recta">Pendiente no es elasticidad</h3>
+<p>Es fácil pensar que una recta tiene la misma elasticidad en todos sus puntos, pero no es así. En una demanda rectilínea la pendiente (dX/dP) es constante, pero el cociente P/X cambia a lo largo de la recta. Arriba, cerca del eje de precios, P es grande y X chica, así que la elasticidad es alta. Abajo pasa lo contrario.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 20</p><img src="img/t5-s20.png" alt="Demanda rectilínea con Ep infinito en A, Ep igual a 1 en el punto medio C y Ep cero en B; tramo elástico arriba e inelástico abajo"></div>
+<p>En el punto A, sobre el eje de precios, la cantidad es cero y Ep = ∞. En el punto medio C, Ep = 1. En el punto B, sobre el eje de cantidades, el precio es cero y Ep = 0. Por encima del punto medio está el <b>tramo elástico</b> y por debajo el <b>tramo inelástico</b>. La única curva con la misma elasticidad en todos sus puntos es la hipérbola equilátera (P · X constante), que tiene elasticidad unitaria constante.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 21</p><img src="img/t5-s21.png" alt="Curva de demanda con forma de hipérbola y elasticidad unitaria en todos sus puntos"></div>
+
+<h3 id="s-ingresos">Elasticidad e ingresos totales</h3>
+<p>Acá está la utilidad práctica de la elasticidad. El ingreso total de los vendedores (IT = P · X) depende de las dos cosas, y cuando el precio cambia se mueven en sentidos contrarios. La elasticidad dice cuál de las dos gana:</p>
+<div class="tbl"><table>
+<thead><tr><th>Si el precio</th><th>Y la demanda es</th><th>La cantidad demandada</th><th>Los ingresos de los vendedores</th></tr></thead>
+<tbody>
+<tr><td>Aumenta</td><td>Elástica</td><td>Disminuye en mayor % que lo que sube el precio</td><td>Se reducen</td></tr>
+<tr><td>Aumenta</td><td>Inelástica</td><td>Disminuye en menor % que lo que sube el precio</td><td>Se incrementan</td></tr>
+<tr><td>Aumenta</td><td>Unitaria</td><td>Disminuye en el mismo %</td><td>No varían</td></tr>
+<tr><td>Disminuye</td><td>Elástica</td><td>Aumenta en mayor % que lo que baja el precio</td><td>Se incrementan</td></tr>
+<tr><td>Disminuye</td><td>Inelástica</td><td>Aumenta en menor % que lo que baja el precio</td><td>Se reducen</td></tr>
+<tr><td>Disminuye</td><td>Unitaria</td><td>Aumenta en el mismo %</td><td>No varían</td></tr>
+</tbody></table></div>
+<p>En una demanda rectilínea esto da una forma de campana para el ingreso: crece mientras bajamos por el tramo elástico, llega a su máximo en el punto medio (Ep = 1) y cae en el tramo inelástico.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 22</p><img src="img/t5-s22.png" alt="Arriba la demanda rectilínea con sus tramos de elasticidad; abajo el ingreso total en forma de campana con su máximo en el punto de elasticidad unitaria"></div>
+<p>El ejemplo de la cátedra lo calcula. Con la demanda Xd = 8 − 2Px, despejamos Px = 4 − ½Xd, y el ingreso es IT = (4 − ½Xd) · Xd = 4Xd − ½Xd². Para el máximo derivamos e igualamos a cero:</p>
+<div class="eq"><div>dIT/dXd = 4 − Xd = 0 → Xd = 4 → Px = 2 → IT máx = 8, con Ep = 1</div></div>
+<p>La cátedra advierte: no hay que confundir <b>máximo ingreso</b> con <b>máximo beneficio</b>, porque este cálculo no considera los costos (el beneficio máximo lo vemos en el Tema 7).</p>
+<p>Dos aplicaciones que muestra la cátedra. La primera, la <b>paradoja de las buenas cosechas</b>: como la demanda de trigo es inelástica, si la oferta aumenta el precio cae mucho y la cantidad vendida sube poco, entonces el ingreso de los productores baja (en el ejemplo, de $300 a $220). La segunda, el mercado de las <b>drogas</b> y el <b>transporte público</b>: como su demanda es inelástica, una suba de precio reduce poco el consumo y aumenta lo que se gasta en ellos.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 28</p><img src="img/t5-s28.png" alt="Mercado de trigo con demanda inelástica: la oferta pasa de S1 a S2, el precio cae de 3 a 2 y la cantidad sube de 100 a 110, y el ingreso baja de 300 a 220"></div>
+
+<h3 id="s-cruzada">Elasticidad cruzada</h3>
+<p>La <i class="k">“elasticidad cruzada”</i> mide cómo varía la demanda de un bien X cuando cambia el precio de otro bien Y:</p>
+<div class="eq"><div>Exy = Δ%Xd / Δ%Py = (ΔXd / ΔPy) · (Py / Xd)</div></div>
+<p>Puede ir de −∞ a +∞, y su <b>signo</b> dice cómo se relacionan los bienes. Si es <b>positiva</b>, la cantidad de X y el precio de Y se mueven en el mismo sentido: los bienes son <i class="k">“sustitutivos”</i>. Si es <b>negativa</b>, se mueven en sentido contrario: son <i class="k">“complementarios”</i>. Si es <b>cero</b>, son <i class="k">“independientes”</i>.</p>
+<p>Los dos casos que plantea la cátedra: si el fernet baja 10% y la demanda de Coca-Cola sube 15%, Exy = 15% / (−10%) = −1,5, son complementarios. Si el café sube 15% y la demanda de té sube 10%, Exy = 10% / 15% ≈ 0,67, son sustitutivos.</p>
+<p class="ex">Los dos resultados numéricos los calculamos nosotros con los datos de la diapositiva 33.</p>
+
+<h3 id="s-renta">Elasticidad renta</h3>
+<p>La <i class="k">“elasticidad renta”</i> mide cómo varía la cantidad demandada cuando cambia el ingreso de los consumidores:</p>
+<div class="eq"><div>ER = Δ%Xd / Δ%R = (ΔXd / ΔR) · (R / Xd)</div></div>
+<p>Su valor clasifica a los bienes:</p>
+<div class="tbl"><table>
+<thead><tr><th>Valor</th><th>Tipo de bien</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>ER &gt; 0</td><td>Normal</td><td>Cantidad e ingreso se mueven en el mismo sentido</td></tr>
+<tr><td>0 &lt; ER ≤ 1</td><td>Normal de primera necesidad</td><td>La demanda es poco sensible a la renta</td></tr>
+<tr><td>ER &gt; 1</td><td>Normal de lujo</td><td>La demanda es muy sensible a la renta</td></tr>
+<tr><td>ER &lt; 0</td><td>Inferior</td><td>Cuando sube el ingreso, la cantidad baja</td></tr>
+</tbody></table></div>
+<div class="fig"><p class="src">Cátedra · diapositiva 37</p><img src="img/t5-s37.png" alt="Tabla de elasticidades ingreso de productos: viajes al exterior 3,08 y películas 3,41 arriba, comida 0,14 abajo"></div>
+
+<h3 id="s-oferta">Elasticidad de la oferta</h3>
+<p>La <i class="k">“elasticidad de la oferta”</i> mide cuánto varía la cantidad ofrecida ante una variación del precio:</p>
+<div class="eq"><div>Eo = Δ%Xo / Δ%Px = (ΔXo / ΔPx) · (Px / Xo)</div></div>
+<p>Depende de la <b>flexibilidad</b> que tienen los vendedores para cambiar la cantidad que producen. Los terrenos frente a la playa tienen oferta inelástica, porque es casi imposible producir más. Los bienes manufacturados (libros, autos, televisores) tienen oferta elástica, porque las fábricas pueden trabajar más horas. La cátedra resume tres factores: las <b>características del proceso productivo</b>, la <b>necesidad de factores productivos muy específicos</b> y el <b>período de tiempo</b> (a más tiempo, más elástica).</p>
+<p>La oferta es elástica si la cantidad ofrecida sube en mayor proporción que el precio, inelástica si sube en menor proporción, y unitaria si sube en la misma proporción. A lo largo de una misma curva, la elasticidad suele ser alta cuando hay capacidad ociosa y baja cuando las fábricas están cerca de su capacidad máxima.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 43</p><img src="img/t5-s43.png" alt="Curva de oferta con elasticidad alta en el tramo bajo y baja en el tramo alto"></div>
+<div class="fig"><p class="src">Cátedra · diapositiva 44</p><img src="img/t5-s44.png" alt="Oferta perfectamente inelástica vertical y oferta perfectamente elástica horizontal"></div>
+</template>

@@ -1,0 +1,54 @@
+<template id="tema-12">
+<h2>Tema 12 · Desigualdad y pobreza</h2>
+<p class="intro">En el Tema 1 vimos que el mercado responde el “para quién producir” según los votos monetarios, y en el Tema 10 que el PIB no mira cómo se reparte el ingreso. Este tema mide justamente eso: cuántas personas no llegan a cubrir lo básico (pobreza e indigencia) y qué tan desigual es el reparto (índice de Gini). La cátedra abre con Kant: sólo por la educación el hombre llega a ser hombre.</p>
+
+<h3 id="s-canastas">Canasta básica alimentaria y total</h3>
+<p>En Argentina la pobreza se mide por <b>ingresos</b>, con datos de la <i class="k">“Encuesta Permanente de Hogares”</i> (EPH) del INDEC. La idea es ver si el ingreso de cada hogar le alcanza para comprar un conjunto de bienes y servicios esenciales. Para eso se arman dos canastas:</p>
+<ul>
+<li>La <i class="k">“canasta básica alimentaria”</i> (CBA) reúne los alimentos que cubren los requerimientos mínimos de energía y proteínas de un varón adulto de 30 a 60 años con actividad moderada. Se armó según los hábitos de consumo de una población de referencia, con datos de la Encuesta Nacional de Gastos de los Hogares.</li>
+<li>La <i class="k">“canasta básica total”</i> (CBT) amplía la CBA con bienes y servicios no alimentarios esenciales: vestimenta, transporte, educación, salud, etc.</li>
+</ul>
+<div class="eq"><div>CBT = CBA + bienes y servicios no alimentarios</div></div>
+<p>Con eso se definen dos líneas. La <i class="k">“línea de indigencia”</i> (LI) es el valor de la CBA: un hogar es <b>indigente</b> si su ingreso no alcanza para cubrir ni siquiera los alimentos mínimos. La <i class="k">“línea de pobreza”</i> (LP) es el valor de la CBT: un hogar es <b>pobre</b> si su ingreso no alcanza para la canasta total. Todo indigente es pobre, pero no todo pobre es indigente.</p>
+<p>La cátedra aclara un error común: no hay que confundir la canasta del IPC con la de alimentos. Son canastas distintas, y por eso un aumento en los alimentos impacta mucho más en la CBA (y en la indigencia) que en el IPC general.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 6</p><img src="img/t12-s06.png" alt="Canasta básica alimentaria de 138.744 pesos y canasta básica total de 312.175 pesos por adulto equivalente en septiembre de 2024 en el Gran Buenos Aires"></div>
+
+<h3 id="s-adulto">El adulto equivalente</h3>
+<p>No todos los integrantes de un hogar necesitan lo mismo: un bebé come menos que un adulto. Por eso las canastas se expresan por <i class="k">“adulto equivalente”</i>: el varón de 30 a 60 años vale 1, y cada otra persona vale una fracción según su edad y sexo (una mujer de 35 años, 0,77; un hijo de 18, 1,02; una hija de 8, 0,64). Se suman las unidades del hogar y se multiplica la CBA por ese total.</p>
+<p>Los tres hogares de ejemplo de la cátedra suman 2,46, 3,09 y 3,25 adultos equivalentes. Con los valores de septiembre de 2024, para no ser pobre un hogar de 4 integrantes (un varón de 35, una mujer de 31, un hijo de 6 y una hija de 8) necesitaba $964.620 al mes, y $428.720 para no ser indigente.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 7</p><img src="img/t12-s07.png" alt="Variación mensual de la canasta y valores para hogares de 3, 4 y 5 integrantes: 341.311 y 767.950, 428.720 y 964.620, 450.919 y 1.014.568 pesos"></div>
+
+<h3 id="s-datos">Pobreza e indigencia en Argentina</h3>
+<p>Según la EPH del segundo semestre de 2023, en los 31 aglomerados urbanos el 41,7% de las personas era pobre y el 11,9% indigente. La serie histórica muestra la pobreza bajando desde el 54,8% de 2004 hasta mínimos cerca del 25% en 2011 y 2012, y subiendo después, con un salto muy fuerte en 2024.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 17</p><img src="img/t12-s17.png" alt="Pobreza e indigencia en Argentina de 2004 a 2024: la pobreza baja de 54,8% a cerca de 25% y vuelve a subir hasta 57,4%"></div>
+<p>Las diapositivas comparan también con América Latina: la Argentina está en una posición intermedia, por debajo de Honduras o Guatemala y por encima de Uruguay o Chile.</p>
+
+<h3 id="s-nbi">Necesidades básicas insatisfechas</h3>
+<p>La medición por ingresos tiene un límite: un hogar puede superar la línea un mes y caer al siguiente. Por eso existe una medición alternativa, las <i class="k">“necesidades básicas insatisfechas”</i> (NBI), que identifica la <b>pobreza estructural</b> mirando condiciones de vida y no sólo ingresos. Considera, por ejemplo:</p>
+<ul>
+<li>Niños en edad escolar que no asisten a la escuela.</li>
+<li>Falta de servicios públicos.</li>
+<li>Desnutrición.</li>
+<li>Malas condiciones sanitarias: sin agua potable o sin cañerías para los desechos.</li>
+<li>Viviendas con hacinamiento crítico o condiciones precarias.</li>
+<li>Capacidad para alcanzar niveles mínimos de consumo.</li>
+</ul>
+
+<h3 id="s-gini">La curva de Lorenz y el índice de Gini</h3>
+<p>La pobreza mide cuántos no llegan a un mínimo; la desigualdad mide cómo se reparte el ingreso entre todos. La herramienta gráfica es la <i class="k">“curva de Lorenz”</i>. En el eje horizontal va el porcentaje acumulado de la población, ordenada de menor a mayor ingreso, y en el vertical el porcentaje acumulado del ingreso que recibe.</p>
+<p>Si todos ganaran lo mismo, el 10% de la población tendría el 10% del ingreso, el 50% tendría el 50%, y la curva sería la diagonal: la <i class="k">“recta de igualdad”</i>. En la realidad, el 10% más pobre recibe mucho menos del 10% del ingreso, así que la curva queda por debajo de la diagonal. Cuanto más se aleja, más desigualdad. En el ejemplo de la diapositiva, el 60% de la población recibe sólo el 31% del ingreso.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 24</p><img src="img/t12-s24.png" alt="Curva de Lorenz por debajo de la recta de igualdad; el área entre ambas es la desigualdad"></div>
+<p>El <i class="k">“índice de Gini”</i> resume esa distancia en un número. Es el cociente entre el área entre la recta de igualdad y la curva de Lorenz (A) y el área total debajo de la recta (A + B):</p>
+<div class="eq"><div>Gini = A / (A + B)</div><div>G = 1 − Σ (Xₖ − Xₖ₋₁) · (Yₖ + Yₖ₋₁)</div></div>
+<p>Va de 0 a 1. Si es <b>0</b>, la curva coincide con la diagonal: <b>igualdad perfecta</b>. Si es <b>1</b>, una sola persona se queda con todo: <b>desigualdad total</b>. En la segunda fórmula, Xₖ es la proporción acumulada de población y Yₖ la proporción acumulada de ingreso de cada grupo.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 26</p><img src="img/t12-s26.png" alt="Gráfico de la curva de Lorenz con las áreas A y B y tabla del cálculo del Gini por quintiles, que da 0,48"></div>
+<p>El ejemplo de la cátedra divide la población en quintiles (cada uno es el 20%) que reciben el 4%, 8%, 10%, 20% y 58% del ingreso. Los ingresos acumulados son 0,04, 0,12, 0,22, 0,42 y 1. Aplicando la fórmula:</p>
+<div class="eq"><div>Σ (Yₖ + Yₖ₋₁) = 0,04 + 0,16 + 0,34 + 0,64 + 1,42 = 2,60</div><div>G = 1 − 0,2 · 2,60 = 1 − 0,52 = 0,48</div></div>
+<p class="ex">La cátedra llega al mismo 0,48 con otra disposición de la tabla; acá mostramos la suma paso a paso.</p>
+
+<h3 id="s-argentina">El Gini en Argentina y en Tucumán</h3>
+<p>El Gini se calcula con los datos de la EPH, que muestra cómo se compone el ingreso de los hogares (laborales y no laborales) y cómo se reparte por deciles. Para el total de los 31 aglomerados urbanos, el Gini del ingreso per cápita familiar estuvo entre 0,41 y 0,45 entre 2019 y 2023, y cerró en 0,435 en el cuarto trimestre de 2023.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 30</p><img src="img/t12-s30.png" alt="Coeficiente de Gini nacional del cuarto trimestre de 2019 al cuarto de 2023, entre 0,413 y 0,451"></div>
+<p>En el aglomerado Gran Tucumán – Tafí Viejo, entre 2016 y 2023 estuvo entre 0,35 y 0,43, con un pico de 0,433 en 2020, y terminó en 0,353 en el cuarto trimestre de 2023, por debajo del promedio nacional.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 31</p><img src="img/t12-s31.png" alt="Coeficiente de Gini del Gran Tucumán – Tafí Viejo de 2016 a 2023, entre 0,348 y 0,433"></div>
+</template>

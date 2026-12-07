@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final de Economía</title>
+<meta name="claude:search" content="Sitio de estudio para el examen final de Economía de una facultad de ingeniería. Tiene tres secciones: teoría de microeconomía, teoría de macroeconomía y un banco de preguntas de finales con respuestas modelo, gráficos de la cátedra, filtros y simulacro de examen. Se ve como una hoja de examen en tinta azul sobre papel blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday: estudio para un final, claro y ordenado, con la calma de un cuaderno bien hecho
+   IDEA   la hoja de examen de la UTN: papel blanco, renglones, tinta de birome azul y la birome roja del profesor para lo que importa
+   PICTURE en el inicio, la hoja del último final (02/12/2026) con sus 6 consignas enlazadas; en cada respuesta, la hoja con el gráfico de la cátedra
+   COLOUR  papel blanco, tinta azul birome #1d3fbf como campo dominante, rojo corrección #d0342c para ★ y lo clave; de noche, el mismo azul profundo
+   TYPE    Schibsted Grotesk para títulos e interfaz, Literata para leer teoría y respuestas
+   LAYOUT  laptop: banda azul con título a la izquierda y la hoja a la derecha; teoría con índice lateral fijo; teléfono: título, hoja, botones, una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101217);--ink:light-dark(#151a26,#e8e9ee);--mut:light-dark(#566070,#a2a8b4);--line:light-dark(#e1e4ea,#272c37);--soft:light-dark(#f3f5f9,#181b23);--band:light-dark(#1d3fbf,#1a2f86);--acc:light-dark(#1d3fbf,#93a9ff);--red:light-dark(#d0342c,#ff786c);--paper:#fffefa;--pink:#1b1f2a;--rule:#dbe3f2;--eo:cubic-bezier(.23,1,.32,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+@media (max-width:760px){html{scroll-padding-top:112px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,.ui{font-family:"Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid currentColor;font:600 16px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;color:inherit;background:transparent;cursor:pointer;transition:transform 160ms var(--eo),background-color 160ms ease,color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:#fff;color:#1d3fbf;border-color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{font:700 18px "Schibsted Grotesk",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--red)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;font:600 15px "Schibsted Grotesk",sans-serif;color:var(--mut);text-decoration:none;transition:color 160ms ease,background-color 160ms ease}
+.nav a[aria-current=page]{color:var(--acc);background:var(--soft)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--ink)}}
+@media (max-width:760px){.top .wrap{flex-wrap:wrap;gap:0 12px;padding-block:6px}.nav{order:3;flex-basis:100%;margin-inline:-6px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Economía <span>·</span> Final</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#inicio" data-v="inicio">Inicio</a>
+      <a href="#micro" data-v="micro">Microeconomía</a>
+      <a href="#macro" data-v="macro">Macroeconomía</a>
+      <a href="#finales" data-v="finales">Exámenes finales</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===================== INICIO ===================== -->
+<style>
+.hero{background:var(--band);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"ht sh" "ha sh";column-gap:clamp(24px,5vw,72px);row-gap:0;align-items:center;padding-block:clamp(32px,6vw,80px)}
+.ht{grid-area:ht;align-self:end}.ha{grid-area:ha;align-self:start}.hero .sheet{grid-area:sh}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin:0 0 16px}
+.hero p{max-width:34em;margin:0 0 26px;color:#dfe6ff}
+.sheet .ln{display:inline-block}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{color:#fff}
+.hero .btn.solid{color:#1d3fbf}
+@media (hover:hover) and (pointer:fine){.hero .btn:hover{background:rgba(255,255,255,.12)}.hero .btn.solid:hover{background:#e9eeff}}
+.figs{display:flex;flex-wrap:wrap;gap:22px 36px;margin-top:30px;font-family:"Schibsted Grotesk",sans-serif}
+.figs b{display:block;font-size:32px;line-height:1}
+.figs span{font-size:14px;color:#c9d4ff}
+.sheet{background:var(--paper);color:var(--pink);border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -22px rgba(0,0,0,.55);padding:22px clamp(16px,3vw,30px) 26px;font-size:15px}
+.sh-head{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:end;font:600 13px "Schibsted Grotesk",sans-serif;color:#4a5263;padding-bottom:10px;border-bottom:1.5px solid #1b1f2a;margin-bottom:8px;background:var(--paper)}
+.sh-head .u{font:700 22px "Schibsted Grotesk",sans-serif;color:#1b1f2a;letter-spacing:-.03em}
+.sh-head .ln{border-bottom:1px solid #9aa3b5;min-width:5em;display:inline-block}
+.sh-list{list-style:none;margin:0;padding:0;counter-reset:c}
+.sh-list li{counter-increment:c;display:grid;grid-template-columns:1.8em 1fr auto;gap:6px;align-items:start;padding:8px 0;line-height:1.38;border-bottom:1px solid var(--rule)}
+.sh-list li::before{content:counter(c)".";font:600 14px "Schibsted Grotesk",sans-serif;color:#1d3fbf;padding-top:2px}
+.sh-list a{color:#1b1f2a;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (hover:hover) and (pointer:fine){.sh-list a:hover{color:#1d3fbf;text-decoration:underline}}
+.sh-list .id{font:600 12px "Schibsted Grotesk",sans-serif;color:#d0342c;white-space:nowrap;padding-top:3px}
+.sh-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font:500 13px "Schibsted Grotesk",sans-serif;color:#6a7285}
+@media (max-width:520px){.sh-foot span+span{display:none}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"ht" "sh" "ha";row-gap:24px}.hero p{margin-bottom:0}.figs{gap:16px 26px;margin-top:22px}.figs b{font-size:26px}}
+.band2{padding-block:clamp(36px,5vw,64px)}
+.band2 h2{font-size:clamp(28px,3vw,36px);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 26px;max-width:42em}
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background-color 160ms ease}
+@media (hover:hover) and (pointer:fine){.row:hover{background:var(--soft)}}
+.row h3{margin:0;font-size:22px}
+.row p{margin:0;color:var(--mut);font-size:16px}
+.pill{font:600 13px "Schibsted Grotesk",sans-serif;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.row p{grid-column:1/-1;grid-row:2}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,56px)}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.toplist{list-style:none;margin:0;padding:0}
+.toplist li{display:grid;grid-template-columns:3.2em 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.toplist .n{font:700 15px "Schibsted Grotesk",sans-serif;color:var(--acc)}
+.toplist a{color:var(--ink);text-decoration:none;font-size:16px;line-height:1.4}
+@media (hover:hover) and (pointer:fine){.toplist a:hover{color:var(--acc)}}
+.toplist .x{font:600 13px "Schibsted Grotesk",sans-serif;color:var(--red);white-space:nowrap}
+.howto{margin:0;padding-left:1.2em}
+.howto li{margin-bottom:12px}
+</style>
+<section class="view" id="v-inicio" data-view="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div class="ht">
+        <h1>Preparación del final de Economía</h1>
+        <p>La teoría de los 12 temas de la cátedra y el banco de preguntas de finales anteriores, sin repetidos y con su respuesta modelo. Primero entendemos cada tema, después practicamos con los finales.</p>
+      </div>
+      <div class="ha">
+        <div class="acts">
+          <a class="btn solid" href="#micro">Empezar por Microeconomía</a>
+          <a class="btn" href="#finales" data-sim="1">Hacer un simulacro</a>
+        </div>
+        <div class="figs ui">
+          <div><b>12</b><span>temas de teoría</span></div>
+          <div><b>68</b><span>preguntas sin repetir</span></div>
+          <div><b>13</b><span>finales registrados</span></div>
+        </div>
+      </div>
+      <div class="sheet" aria-label="Hoja del último final tomado">
+        <div class="sh-head"><span class="u">UTN</span><span>FINAL 02/12/26 · Cátedra: ECONOMÍA</span><span>Leg. N° <span class="ln"></span></span></div>
+        <ol class="sh-list" id="lastFinal"></ol>
+        <div class="sh-foot"><span>El último final tomado: 3 de micro y 3 de macro</span><span>Firma <span class="ln" style="border-bottom:1px solid #9aa3b5;display:inline-block;width:4em"></span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="band2 wrap">
+    <h2>Cómo está armado</h2>
+    <p class="lead">Tres secciones que siguen el orden en que conviene estudiar.</p>
+    <div class="rows">
+      <a class="row" href="#micro"><h3>Microeconomía</h3><p>Temas 1 a 7: escasez, oferta y demanda, elasticidad, producción, costos y empresas en competencia perfecta.</p><span class="pill" id="stMicro"></span></a>
+      <a class="row" href="#macro"><h3>Macroeconomía</h3><p>Temas 8 a 12: dinero, Banco Central, producto interno bruto, inflación, desigualdad y pobreza.</p><span class="pill" id="stMacro"></span></a>
+      <a class="row" href="#finales"><h3>Exámenes finales</h3><p>Las 68 preguntas con respuesta de media carilla y su gráfico, filtros por tema y simulacro.</p><span class="pill" id="stFin"></span></a>
+    </div>
+    <div class="two">
+      <div>
+        <h2 style="font-size:26px;margin:0 0 14px">Lo que más toman</h2>
+        <ol class="toplist" id="topList"></ol>
+      </div>
+      <div>
+        <h2 style="font-size:26px;margin:0 0 14px">Cómo usar esta página</h2>
+        <ol class="howto">
+          <li>Leemos el tema en Micro o Macro. Al final de cada tema están las preguntas de final que salen de él.</li>
+          <li>Intentamos responder la pregunta antes de abrir la respuesta, como en el examen.</li>
+          <li>Antes del final hacemos simulacros: 3 preguntas de micro y 3 de macro, igual que el último final.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LISTAS DE TEMAS ===================== -->
+<style>
+.vhead{padding-block:clamp(32px,5vw,56px) 8px}
+.vhead h2{font-size:clamp(32px,4vw,46px);margin:0 0 8px}
+.temas{list-style:none;margin:0 0 56px;padding:0;border-top:1px solid var(--line)}
+.temas a{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background-color 160ms ease}
+@media (hover:hover) and (pointer:fine){.temas a:hover{background:var(--soft)}}
+.temas .num{font:700 34px "Schibsted Grotesk",sans-serif;color:var(--acc);letter-spacing:-.04em;grid-row:span 2}
+.temas h3{margin:0;font-size:21px}
+.temas p{margin:0;color:var(--mut);font-size:15.5px;grid-column:2}
+.temas .pill{grid-row:1/span 2;grid-column:3}
+@media (max-width:640px){.temas a{grid-template-columns:2.6em minmax(0,1fr)}.temas .pill{grid-row:auto;grid-column:2;justify-self:start;margin-top:6px}}
+</style>
+<section class="view" id="v-micro" data-view="micro" hidden>
+  <div class="wrap vhead"><h2>Microeconomía</h2><p class="lead">Temas 1 a 7. Cómo deciden los consumidores y las empresas, y cómo se forma el precio en un mercado.</p></div>
+  <div class="wrap"><ul class="temas" id="listMicro"></ul></div>
+</section>
+<section class="view" id="v-macro" data-view="macro" hidden>
+  <div class="wrap vhead"><h2>Macroeconomía</h2><p class="lead">Temas 8 a 12. La economía del país entero: el dinero, el Banco Central, la producción total, los precios y la distribución del ingreso.</p></div>
+  <div class="wrap"><ul class="temas" id="listMacro"></ul></div>
+</section>
+
+<!-- ===================== TEMA ===================== -->
+<style>
+.tlay{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-bottom:64px}
+.toc{position:sticky;top:84px;align-self:start;font:500 15px "Schibsted Grotesk",sans-serif}
+.toc a{display:block;padding:8px 0 8px 12px;border-left:2px solid var(--line);color:var(--mut);text-decoration:none;line-height:1.3}
+@media (hover:hover) and (pointer:fine){.toc a:hover{color:var(--ink);border-color:var(--acc)}}
+.back{display:inline-flex;align-items:center;min-height:44px;font:600 15px "Schibsted Grotesk",sans-serif;color:var(--acc);text-decoration:none}
+.art{max-width:46em}
+.art h2{font-size:clamp(30px,3.6vw,42px);margin:4px 0 12px}
+.art h3{font-size:25px;margin:48px 0 12px;padding-top:4px}
+.art p,.art li{max-width:65ch}
+.art .intro{font-size:19px;color:var(--mut)}
+.k{font-style:normal;font-weight:600;color:var(--acc)}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin:22px 0;max-width:640px}
+.fig img{display:block;width:100%;height:auto}
+.fig svg{max-width:560px;margin:0 auto}
+.fig .src{font:500 12.5px "Schibsted Grotesk",sans-serif;color:#6a7285;margin:0 0 6px}
+.fig.pair{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fig.pair .src{grid-column:1/-1}
+@media (max-width:640px){.fig.pair{grid-template-columns:minmax(0,1fr)}}
+.eq{font:600 17px "Schibsted Grotesk",sans-serif;background:var(--soft);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0;overflow-x:auto}
+.eq div{white-space:nowrap;padding:2px 0}
+.tbl{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Schibsted Grotesk",sans-serif}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+.asked{margin-top:56px;padding:22px clamp(16px,3vw,28px);background:var(--soft);border-radius:12px}
+.asked h3{margin:0 0 6px;font-size:22px}
+.asked ul{list-style:none;margin:12px 0 0;padding:0}
+.asked li{display:grid;grid-template-columns:3em 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.asked li b{font-family:"Schibsted Grotesk",sans-serif;color:var(--acc)}
+.asked a{color:var(--ink);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.asked a:hover{color:var(--acc);text-decoration:underline}}
+.soon{padding:28px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mut);max-width:40em}
+@media (max-width:860px){.tlay{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.toc a{flex:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px}}
+</style>
+<section class="view" id="v-tema" data-view="tema" hidden>
+  <div class="wrap" style="padding-top:20px"><a class="back" id="backLink" href="#micro">← Volver a Microeconomía</a></div>
+  <div class="wrap tlay">
+    <nav class="toc" id="toc" aria-label="Partes del tema"></nav>
+    <div class="art" id="temaBody"></div>
+  </div>
+</section>
+
+<!--TEMAS-->
+
+<!-- ===================== FINALES ===================== -->
+<style>
+.tools{display:grid;gap:14px;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14.5px "Schibsted Grotesk",sans-serif;cursor:pointer;transition:transform 160ms var(--eo),border-color 160ms ease,background-color 160ms ease}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg));color:var(--acc)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em) auto;gap:10px}
+.frow input,.frow select{min-height:46px;font:16px "Schibsted Grotesk",sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.frow .btn{color:var(--acc)}
+@media (max-width:700px){.frow{grid-template-columns:minmax(0,1fr)}}
+.count{font:500 14px "Schibsted Grotesk",sans-serif;color:var(--mut)}
+.sim{margin-bottom:28px}
+.sim[hidden]{display:none}
+.sim .sheet{max-width:820px}
+.sim .sh-list a{-webkit-line-clamp:4}
+.sim .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sim .acts .btn{color:var(--acc)}
+.qs{list-style:none;margin:0 0 64px;padding:0;border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.qh{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:6px 14px;width:100%;padding:18px 4px;cursor:pointer;transition:background-color 160ms ease}
+@media (hover:hover) and (pointer:fine){.qh:hover{background:var(--soft)}}
+.qh:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.qid{font:700 17px "Schibsted Grotesk",sans-serif;color:var(--acc);padding-top:2px}
+.qt{font-size:16.5px;line-height:1.45}
+.qm{grid-column:2;font:500 13.5px "Schibsted Grotesk",sans-serif;color:var(--mut)}
+.qm .star{color:var(--red);font-weight:700}
+@media (max-width:600px){.qh{grid-template-columns:2.8em minmax(0,1fr)}}
+.qb{display:grid;grid-template-rows:0fr;transition:grid-template-rows 240ms var(--eo)}
+.q.open .qb{grid-template-rows:1fr}
+.qb>div{overflow:hidden}
+.ans{margin:0 0 22px clamp(0px,4vw,3.6em);max-width:820px;font-size:16px;line-height:1.62;border-left:3px solid #f2b8b3;border-radius:2px 6px 6px 2px}
+.ans .lbl{font:700 13px "Schibsted Grotesk",sans-serif;color:#d0342c;margin:0 0 4px}
+.ans p{margin:0 0 12px}
+.ans .fig{border-color:#e6e8ee;margin:14px 0;background:#fff}
+.ans .fig .src{color:#6a7285}
+.ins{margin-top:12px;border-top:1.5px solid #1b1f2a;padding-top:10px}
+.ins summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 15px "Schibsted Grotesk",sans-serif;color:#1d3fbf}
+.ins p{color:#333a48}
+.qa{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.qa a{font:600 15px "Schibsted Grotesk",sans-serif;color:#1d3fbf}
+.pend{color:#566070;font-style:italic}
+.ex{font-size:14px;color:#6a7285;font-style:italic}
+</style>
+<section class="view" id="v-finales" data-view="finales" hidden>
+  <div class="wrap vhead"><h2>Exámenes finales</h2><p class="lead">Las 68 preguntas del banco unificado, ordenadas por tema. Cada respuesta ocupa media carilla y con el gráfico completa una.</p></div>
+  <div class="wrap">
+    <div class="tools">
+      <div class="chips" role="group" aria-label="Filtros">
+        <button class="chip" data-f="todas" aria-pressed="true">Todas</button>
+        <button class="chip" data-f="rep" aria-pressed="false">★ Muy repetidas</button>
+        <button class="chip" data-f="fin" aria-pressed="false">Tomadas en finales</button>
+        <button class="chip" data-f="resp" aria-pressed="false">Con respuesta</button>
+      </div>
+      <div class="frow">
+        <input id="buscar" type="search" placeholder="Buscar: punto de cierre, PIB, Gini…" aria-label="Buscar preguntas">
+        <select id="selTema" aria-label="Filtrar por tema"><option value="">Todos los temas</option></select>
+        <button class="btn" id="btnSim" type="button">Armar simulacro</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="sim" id="sim" hidden>
+      <div class="sheet">
+        <div class="sh-head"><span class="u">UTN</span><span>SIMULACRO · Cátedra: ECONOMÍA</span><span>Leg. N° <span class="ln"></span></span></div>
+        <ol class="sh-list" id="simList"></ol>
+        <div class="sh-foot"><span>3 preguntas de micro y 3 de macro. Respondelas en una hoja antes de abrirlas.</span></div>
+      </div>
+      <div class="acts">
+        <button class="btn" type="button" id="btnSim2">Otro simulacro</button>
+        <label class="ui" style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px"><input type="checkbox" id="simRep" checked style="width:20px;height:20px"> Priorizar las más repetidas</label>
+      </div>
+    </div>
+    <ol class="qs" id="qs"></ol>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font:500 14px "Schibsted Grotesk",sans-serif}
+</style>
+<footer><div class="wrap">Material basado en las diapositivas de la cátedra de Economía (UTN-FRT) y en las preguntas de finales anteriores recopiladas por alumnos. Los gráficos son de las diapositivas de la cátedra.</div></footer>
+
+<script>
+{
+const BANCO = {"finales":{"26-12":"02/12/2026","26-03":"09/03/2026","26-02":"18/02/2026","25-12":"09/12/2025","25-08":"04/08/2025","24-07":"22/07/2024","24-1":"Final 1 (lista 2024)","24-2":"Final 2 (lista 2024)","24-3":"Final 3 (lista 2024)","24-4":"Final 4 (lista 2024)","23":"Final 2023","22":"Final 2022","ANG":"Final sin fecha (Ange)"},"temas":[{"n":"1","nombre":"Economía: conceptos básicos y rol del Estado","qs":[{"id":"1.1","t":"Explique detalladamente cuáles son los problemas (preguntas) económicos básicos que debe abordar toda sociedad.","f":[],"a":2},{"id":"1.2","t":"Detalle y explique a qué situaciones se denomina “fallas de mercado” (son tres) y cómo interviene el Estado para solucionarlas.","f":["24-1","24-2"],"a":5}]},{"n":"2","nombre":"Escasez, costo de oportunidad y frontera de posibilidades de producción (FPP)","qs":[{"id":"2.1","t":"Defina qué se entiende por la curva de Frontera de Posibilidades de Producción (FPP). ¿A qué se debe que el costo de oportunidad de obtener un bien adicional sea creciente? ¿Qué nos indica la pendiente de la curva de FPP? Grafique.","f":["23"],"a":3},{"id":"2.2","t":"¿Cuáles son los supuestos considerados para afirmar que un país se encuentra sobre la frontera de posibilidades de producción? Explique analítica y gráficamente.","f":["26-02"],"a":1},{"id":"2.3","t":"Explique los motivos de la forma cóncava hacia el origen de la FPP. ¿Cómo se relaciona esa forma con la ley de rendimientos decrecientes y con los costos de oportunidad? Defina estos conceptos y relaciónelos.","f":[],"a":1},{"id":"2.4","t":"Considerando la FPP entre alimentos y vestidos, se observa que cuando mejora la tecnología en la producción de vestidos la frontera se desplaza de tal manera que permite producir no sólo más cantidad de vestidos, sino también mayor cantidad de alimentos para la misma cantidad de vestidos. ¿Cómo se puede explicar este hecho?","f":["25-08"],"a":2},{"id":"2.5","t":"Grafique y explique en cada caso cuál sería el desplazamiento de la curva FPP: a) disminución de los recursos productivos; b) mejora en la producción de un bien; c) mejora en la producción de todos los bienes; d) la sociedad pasa a utilizar recursos que estaban desocupados; e) aumento de los recursos productivos.","f":[],"a":1},{"id":"2.6","t":"Defina costo de oportunidad. Tipos de costos: costos explícitos y costos implícitos. Ejemplos.","f":[],"a":1},{"id":"2.7","t":"Si analizamos un sistema económico desde el punto de vista del costo de oportunidad, ¿qué condición debe cumplirse para obtener el mismo beneficio económico? Ventaja absoluta y ventaja comparativa. Ejemplos.","f":[],"a":1},{"id":"2.8","t":"Explique cómo se vincula el concepto de ventaja comparativa con el comercio internacional. ¿Cuáles son los beneficios del comercio internacional?","f":[],"a":2}]},{"n":"3","nombre":"Oferta y demanda","qs":[{"id":"3.1","t":"En una economía de mercado, ¿cuál es la señal que indica qué y cuánto producir de un producto?, ¿y qué y cuánto de ese producto será comprado por los consumidores? Explique analítica y gráficamente. ¿Cuáles son las características del mercado de competencia perfecta?","f":[],"a":1},{"id":"3.2","t":"¿Cuáles son los factores que explican la lógica de la demanda decreciente? (efecto sustitución y efecto renta)","f":[],"a":1},{"id":"3.3","t":"Multiple choice: si disminuye el precio de un bien X normal, ¿qué ocurre con el efecto sustitución y el efecto renta? (no se recuerdan las opciones)","f":["24-4"],"a":1},{"id":"3.4","t":"¿Qué es el desplazamiento de una curva de demanda? Grafique.","f":[],"a":1},{"id":"3.5","t":"Grafique y explique qué efecto produce sobre la demanda: a) un aumento de la renta (bien normal); b) un aumento del precio del bien; c) una baja del precio del bien complementario; d) una suba del precio del bien sustitutivo.","f":[],"a":1},{"id":"3.6","t":"Si aumenta la renta de los consumidores, ¿cómo es la variación del equilibrio de mercado de un bien inferior? Explique y grafique.","f":[],"a":3},{"id":"3.7","t":"¿De qué factores depende la oferta? Grafique.","f":[],"a":1},{"id":"3.8","t":"Multiple choice: si aumenta el precio de la materia prima necesaria para la producción de un bien, la variación en el equilibrio de mercado de ese bien se caracteriza por: A) un aumento de la cantidad y del precio; B) una disminución de la cantidad y del precio; C) un incremento de la cantidad y una disminución del precio; D) un incremento del precio y una disminución de la cantidad. Justifique y grafique.","f":["24-07"],"a":2}]},{"n":"4","nombre":"Precios máximos y mínimos","qs":[{"id":"4.1","t":"Precios máximos y precios mínimos: definición y gráfico de cada caso.","f":[],"a":1},{"id":"4.2","t":"¿Qué pasa cuando se fija un precio máximo superior al punto de equilibrio? Justifique y grafique.","f":["24-1"],"a":1}]},{"n":"5","nombre":"Elasticidad","qs":[{"id":"5.1","t":"¿Cuáles son los factores que afectan la elasticidad precio de un bien? ¿Por qué es importante conocer su valor? Explique analítica y gráficamente.","f":["26-03","24-2","ANG"],"a":8},{"id":"5.2","t":"Dada una curva de demanda rectilínea, ¿cómo varía la elasticidad precio a lo largo de la curva? ¿Es elástica en todo su recorrido? Justifique analítica y gráficamente.","f":["26-12"],"a":3},{"id":"5.3","t":"Dada una curva de demanda rectilínea, ¿en qué punto los vendedores tendrán mayores ingresos? Grafique y justifique.","f":[],"a":2},{"id":"5.4","t":"Explique la relación entre la elasticidad precio de la demanda y los ingresos de los oferentes.","f":[],"a":2},{"id":"5.5","t":"Verdadero o falso, justifique: hay dos frutas; cuando sube el precio de ambas, la primera pierde 300 toneladas en ventas y la segunda 200 toneladas. ¿Se podría decir que la primera fruta es más elástica en la demanda que la segunda?","f":["24-3"],"a":1},{"id":"5.6","t":"Verdadero o falso, justifique: un teatro afirma que durante 2022 perdió espectadores pero mantuvo su recaudación. ¿Es posible?","f":["24-3"],"a":1},{"id":"5.7","t":"¿Cree que sería razonable que la AFA (Asociación del Fútbol Argentino) decida rebajar los precios de las entradas con el fin de llenar los estadios? Justifique y grafique.","f":["24-07"],"a":3},{"id":"5.8","t":"¿Es posible que los años de buenas cosechas sean perjudiciales para los agricultores? ¿Qué condiciones deben darse para ello? ¿Se dan generalmente? Razone sus respuestas y grafique.","f":[],"a":2},{"id":"5.9","t":"Elasticidad renta: definición, valores que puede tomar y clasificación de los bienes según su resultado (normales, de primera necesidad, de lujo e inferiores).","f":[],"a":1}]},{"n":"6","nombre":"Producción y costos","qs":[{"id":"6.1","t":"Explique la ley de rendimientos decrecientes: cómo influye en el producto marginal y en el costo marginal. Grafique y explique la incidencia de la ley en el costo variable medio.","f":["24-2","ANG"],"a":3},{"id":"6.2","t":"Grafique y explique la evolución de la producción y la productividad a corto plazo al aumentar la cantidad de trabajo utilizada (curvas de productividad total, media y marginal). Defina e indique en qué punto de la función de producción se alcanzan el óptimo técnico y el máximo técnico.","f":[],"a":1},{"id":"6.3","t":"Grafique y explique: a) la función de producción a corto plazo; b) la función de producción a largo plazo; c) la producción marginal y la producción media; d) los costos medios y los costos marginales.","f":[],"a":1},{"id":"6.4","t":"¿Qué relación existe entre los costos y la productividad? ¿Qué relación hay entre la forma de la función de producción a corto plazo y las curvas de costos?","f":[],"a":1},{"id":"6.5","t":"¿Qué es el costo marginal?","f":["22"],"a":1},{"id":"6.6","t":"Verdadero o falso, justifique: “Los costos dependen de los factores pero no del nivel de producción”. (También se tomó como: ¿los costes de producción dependen del nivel de producción?)","f":["24-1","24-4"],"a":2},{"id":"6.7","t":"Multiple choice: la función de producción depende de: a) la cantidad de factores; b) el precio de los factores; c) los costos variables y fijos; d) (opción no recordada).","f":["24-4"],"a":1},{"id":"6.8","t":"Grafique la curva de costo marginal: ¿qué pasa cuando mejora la tecnología? ¿Y con la curva de oferta? Explique también qué sucede con ambas curvas ante el aumento de los factores productivos.","f":["24-1","24-2"],"a":2}]},{"n":"7","nombre":"Empresas en el mercado de competencia perfecta","qs":[{"id":"7.1","t":"¿Cuáles son los supuestos considerados para afirmar que un mercado es de competencia perfecta?","f":[],"a":1},{"id":"7.2","t":"¿Cuál es el nivel de producción de una empresa en un mercado de competencia perfecta para alcanzar el máximo beneficio? Justifique analítica y gráficamente.","f":["26-12","25-12"],"a":4},{"id":"7.3","t":"Verdadero o falso, justifique: una empresa que quiere maximizar sus beneficios busca producir la cantidad en la que el costo marginal es igual al ingreso marginal.","f":["24-3"],"a":1},{"id":"7.4","t":"En competencia perfecta, explique la condición para obtener el máximo beneficio. ¿Por qué puede afirmarse que entre determinados puntos la curva de costo marginal es la curva de oferta de la empresa? Grafique.","f":["23"],"a":3},{"id":"7.5","t":"Ejercicio: dada una ecuación de costos, determinar si cierta ecuación corresponde a la curva de oferta de ese bien.","f":["24-3"],"a":1},{"id":"7.6","t":"Explique los conceptos de beneficio contable y beneficio económico (también beneficio extraordinario y pérdida). Grafique y ejemplifique. ¿Qué significa tener beneficio económico nulo?","f":["26-03"],"a":5},{"id":"7.7","t":"Multiple choice: ¿cuándo un beneficio es nulo? a) cuando el beneficio es superior al que obtendría la empresa realizando otra actividad; b) cuando es inferior al que obtendría realizando otra actividad; c) cuando la empresa obtiene la misma rentabilidad que si desarrollara otra actividad.","f":["24-4"],"a":1},{"id":"7.8","t":"En un mercado competitivo donde el precio es inferior al punto de nivelación: ¿en qué situación se encuentran las empresas a corto plazo, tendrán beneficios o pérdidas? ¿Entonces cerrarán? ¿Por qué? A largo plazo, ¿cuál será el comportamiento del mercado? Explique analítica y gráficamente.","f":["26-12","25-12"],"a":6},{"id":"7.9","t":"Si una empresa en un mercado de competencia perfecta tiene pérdidas, ¿seguirá produciendo o cerrará? ¿Qué tiene que suceder para que no cierre? Explique cuál es el punto de cierre. Justifique analítica y gráficamente.","f":["22"],"a":4},{"id":"7.10","t":"En competencia perfecta, donde el precio es igual al punto de nivelación (precio igual al costo marginal y al costo total medio): ¿a corto plazo las empresas tendrán beneficios o pérdidas económicas? ¿Qué significa esta situación? A largo plazo, ¿cuál será el comportamiento del mercado? Explique y grafique.","f":["26-02","ANG"],"a":3},{"id":"7.11","t":"En un mercado competitivo, si el precio es superior al punto de nivelación, ¿cuál será el comportamiento del mercado a largo plazo? Explique y grafique.","f":["25-08"],"a":2}]},{"n":"8","nombre":"Dinero","qs":[{"id":"8.1","t":"Describa y explique las funciones del dinero y sus propiedades.","f":[],"a":2},{"id":"8.2","t":"Explique la clasificación de los activos (físicos e intangibles) y sus características. ¿En qué características debe fijarse cuando está eligiendo un activo?","f":["24-2","24-3"],"a":2},{"id":"8.3","t":"Verdadero o falso, justifique: un activo financiero que tiene mayor liquidez, en media, obtiene una mayor rentabilidad.","f":["24-4"],"a":1},{"id":"8.4","t":"¿Qué es la base monetaria? ¿Qué es la creación de dinero de los bancos comerciales? ¿Cuál es el rol de los activos de caja?","f":["26-12"],"a":3},{"id":"8.5","t":"En el proceso de creación secundaria de dinero, ¿de qué depende la cantidad de depósitos creados? Explique conceptual y analíticamente.","f":["26-02"],"a":1},{"id":"8.6","t":"Explique analíticamente cuáles son los factores que modifican la oferta monetaria. Ejemplifique.","f":[],"a":1}]},{"n":"9","nombre":"Banco Central y política monetaria","qs":[{"id":"9.1","t":"¿Cuáles son los instrumentos (herramientas) del Banco Central para ejercer el control de la política monetaria y qué tipo de controles tiene? ¿Cuáles son los tipos de política monetaria que puede llevar a cabo (expansiva y contractiva) y cuáles son sus consecuencias en el corto plazo?","f":["26-12","25-12"],"a":8},{"id":"9.2","t":"En el mercado del dinero, ¿por qué las variaciones de la oferta monetaria afectan al tipo de interés a corto plazo? Explique y grafique.","f":["25-12"],"a":2},{"id":"9.3","t":"Coeficiente de caja (encaje bancario).","f":[],"a":1}]},{"n":"10","nombre":"Estimación de la actividad económica (PIB)","qs":[{"id":"10.1","t":"Defina Producto Interno Bruto. Explique cuáles son los enfoques para estimar el PIB. ¿Los resultados son distintos utilizando distintos criterios? ¿Cómo se mide la evolución de la actividad económica de un país?","f":["26-03","ANG"],"a":7},{"id":"10.2","t":"¿Qué es el PIB? Diferencia entre PIB nominal y real. ¿Es una buena medida del bienestar? ¿Se puede medir la inflación con el PIB?","f":["24-1"],"a":5},{"id":"10.3","t":"¿El PIB mide toda la actividad económica de un país?","f":["22"],"a":2},{"id":"10.4","t":"¿Qué es el índice de desarrollo humano (IDH)? ¿Qué indicadores considera?","f":[],"a":1}]},{"n":"11","nombre":"Inflación","qs":[{"id":"11.1","t":"Defina inflación. ¿Cuáles son las formas de calcularla? ¿Cuáles son las causas y consecuencias de la inflación? ¿Quiénes son los ganadores y perdedores en los procesos inflacionarios?","f":["25-08","22","ANG"],"a":5},{"id":"11.2","t":"Defina y explique las formas de medir el nivel general de precios: ¿cuál es la diferencia entre calcularlo con el índice de precios al consumidor (IPC) y con el deflactor del PIB? ¿Cómo afecta el aumento del nivel general de precios al poder adquisitivo de las personas?","f":["26-12","22"],"a":5}]},{"n":"12","nombre":"Desigualdad y pobreza","qs":[{"id":"12.1","t":"Defina pobreza e indigencia. ¿Qué es el índice de Gini, para qué sirve y cómo se calcula? Explique conceptual y gráficamente.","f":["24-07","24-3"],"a":4},{"id":"12.2","t":"Defina pobreza e indigencia. Explique la diferencia entre el índice de precios al consumidor (IPC) y la Canasta Básica Alimentaria (CBA).","f":[],"a":2}]},{"n":"X","nombre":"Preguntas sobre temas que no están en las diapositivas","qs":[{"id":"X.1","t":"¿Cuál es el enfoque económico de la educación? Ejemplifique a nivel individual y como sociedad.","f":["26-03"],"a":1},{"id":"X.2","t":"Defina economía real. Ejemplifique.","f":["ANG"],"a":1},{"id":"X.3","t":"Balanza de pagos y sus partes.","f":[],"a":1}]}]};
+const LAST = ["5.2","7.2","7.8","9.1","11.2","8.4"];
+const READY = __READY__;
+const DESC = {
+"1":"Definiciones, economía positiva y normativa, sistemas económicos, flujo circular de la renta y rol del Estado.",
+"2":"Necesidad y escasez, costo de oportunidad, ventaja absoluta y comparativa, frontera de posibilidades de producción.",
+"3":"Mercado, ley de la demanda y de la oferta, equilibrio y desplazamientos de las curvas.",
+"4":"Intervención del Estado con precios máximos y mínimos; salario mínimo vital y móvil.",
+"5":"Elasticidad precio, cruzada y renta de la demanda, elasticidad de la oferta e ingresos totales.",
+"6":"Función de producción, ley de rendimientos decrecientes, productividades y costos de corto plazo.",
+"7":"Máximo beneficio, el costo marginal como oferta, beneficios y pérdidas, punto de cierre y largo plazo.",
+"8":"Trueque, funciones del dinero, activos, demanda de dinero, base monetaria y multiplicador.",
+"9":"Funciones del Banco Central, encaje bancario, oferta monetaria y tasa de interés.",
+"10":"Producto interno bruto nominal y real, deflactor, enfoques de cálculo, renta nacional e índice de desarrollo humano.",
+"11":"Índice de precios al consumidor, tasa de inflación, causas, efectos e impuesto inflacionario.",
+"12":"Canastas básicas, líneas de pobreza e indigencia, necesidades básicas insatisfechas, curva de Lorenz e índice de Gini."};
+const TOC = __TOC__;
+const SVG = __SVG__;
+const F = (n,alt)=>{if(n.startsWith("svg:"))return `<div class="fig"><p class="src">Gráfico dibujado para esta respuesta</p>${SVG[n.slice(4)]}</div>`;const m=n.match(/^t(\d+)-s(\d+)/);if(SVG[n])return `<div class="fig"><p class="src">Cátedra · Tema ${m[1]}, diapositiva ${Number(m[2])} · redibujado</p>${SVG[n]}</div>`;return `<div class="fig"><p class="src">Cátedra · Tema ${m[1]}, diapositiva ${Number(m[2])}</p><img loading="lazy" src="img/${n}.png" alt="${alt}"></div>`};
+
+const RESP = {__RESP__};
+
+const ALL=BANCO.temas.flatMap(t=>t.qs.map(q=>({...q,tema:t.n})));
+const byId=Object.fromEntries(ALL.map(q=>[q.id,q]));
+const isMicro=n=>Number(n)>=1&&Number(n)<=7;
+const slug=id=>"p-"+id.replace(".","-");
+const fin=q=>q.f.map(c=>BANCO.finales[c]).join(", ");
+
+
+/* ---------- inicio ---------- */
+document.getElementById("lastFinal").innerHTML=LAST.map(id=>`<li><a href="#${slug(id)}">${byId[id].t}</a><span class="id">${id}</span></li>`).join("");
+document.getElementById("topList").innerHTML=[...ALL].sort((a,b)=>b.a-a.a).slice(0,7).map(q=>`<li><span class="n">${q.id}</span><a href="#${slug(q.id)}">${q.t}</a><span class="x">${q.a} veces</span></li>`).join("");
+const nReady=f=>BANCO.temas.filter(t=>t.n!=="X"&&f(t.n)&&READY[t.n]).length;
+document.getElementById("stMicro").textContent=`${nReady(isMicro)} de 7 temas listos`;
+document.getElementById("stMacro").textContent=`${nReady(n=>!isMicro(n))} de 5 temas listos`;
+document.getElementById("stFin").textContent=`${Object.keys(RESP).length} de 68 respondidas`;
+document.getElementById("stMicro").classList.toggle("ok",nReady(isMicro)>0);
+document.getElementById("stFin").classList.add("ok");
+
+/* ---------- listas de temas ---------- */
+const temaRow=t=>`<li><a href="#tema-${t.n}"><span class="num">${t.n}</span><h3>${t.nombre}</h3><p>${DESC[t.n]} · ${t.qs.length} preguntas de final</p><span class="pill ${READY[t.n]?"ok":""}">${READY[t.n]?"Listo":"En preparación"}</span></a></li>`;
+document.getElementById("listMicro").innerHTML=BANCO.temas.filter(t=>t.n!=="X"&&isMicro(t.n)).map(temaRow).join("");
+document.getElementById("listMacro").innerHTML=BANCO.temas.filter(t=>t.n!=="X"&&!isMicro(t.n)).map(temaRow).join("");
+
+function showTema(n){
+  const t=BANCO.temas.find(x=>x.n===n); if(!t) return false;
+  const tpl=document.getElementById("tema-"+n);
+  const asked=`<div class="asked" id="s-preguntas"><h3>Se tomó en el final</h3><p style="margin:0;color:var(--mut);font-size:16px">Las preguntas del banco que salen de este tema.</p><ul>${t.qs.map(q=>`<li><b>${q.id}</b><a href="#${slug(q.id)}">${q.t}</a></li>`).join("")}</ul></div>`;
+  document.getElementById("temaBody").innerHTML=(tpl?tpl.innerHTML:`<h2>Tema ${n} · ${t.nombre}</h2><p class="intro">${DESC[n]}</p><div class="soon">La teoría de este tema se arma en la próxima etapa, con el mismo formato que el Tema 7.</div>`)+asked;
+  const toc=TOC[n]||[["s-preguntas","Preguntas de final"]];
+  document.getElementById("toc").innerHTML=toc.map(([id,l])=>`<a href="#${id}" data-in="1">${l}</a>`).join("");
+  const micro=isMicro(n);
+  const b=document.getElementById("backLink"); b.href=micro?"#micro":"#macro"; b.textContent=micro?"← Volver a Microeconomía":"← Volver a Macroeconomía";
+  return true;
+}
+
+/* ---------- finales ---------- */
+const sel=document.getElementById("selTema");
+sel.innerHTML+=BANCO.temas.map(t=>`<option value="${t.n}">${t.n==="X"?"Fuera de las diapositivas":"Tema "+t.n+" · "+t.nombre}</option>`).join("");
+let filt="todas";
+function qItem(q){
+  const R=RESP[q.id];
+  const meta=[q.a>=4?`<span class="star">★ Muy repetida</span>`:"",q.f.length?"Tomada en: "+fin(q):"Del banco de resúmenes",`Tema ${q.tema==="X"?"fuera de las diapositivas":q.tema}`].filter(Boolean).join(" · ");
+  const body=R?`<p class="lbl">Respuesta</p>${R.r}${R.f.map(([n,a])=>F(n,a)).join("")}<details class="ins"><summary>Insight: el porqué de fondo</summary>${R.i}</details>`:`<p class="pend">La respuesta de esta pregunta se arma en la próxima etapa. Mientras tanto, intentá responderla con la teoría del tema.</p>`;
+  return `<li class="q" id="${slug(q.id)}" data-id="${q.id}"><button class="qh" aria-expanded="false"><span class="qid">${q.id}</span><span class="qt">${q.t}</span><span class="qm">${meta}</span></button><div class="qb"><div><div class="sheet ans">${body}<div class="qa">${q.tema!=="X"?`<a href="#tema-${q.tema}">Ver la teoría del Tema ${q.tema} →</a>`:""}</div></div></div></div></li>`;
+}
+function renderQs(){
+  const txt=document.getElementById("buscar").value.trim().toLowerCase();
+  const tm=sel.value;
+  const list=ALL.filter(q=>(!tm||q.tema===tm)&&(!txt||(q.id+" "+q.t).toLowerCase().includes(txt))&&(filt==="todas"||(filt==="rep"&&q.a>=4)||(filt==="fin"&&q.f.length)||(filt==="resp"&&RESP[q.id])));
+  document.getElementById("qs").innerHTML=list.map(qItem).join("")||`<li style="padding:24px 4px;color:var(--mut)">No hay preguntas con ese filtro.</li>`;
+  document.getElementById("count").textContent=`${list.length} ${list.length===1?"pregunta":"preguntas"}`;
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{filt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));renderQs()}));
+document.getElementById("buscar").addEventListener("input",renderQs);
+sel.addEventListener("change",renderQs);
+document.getElementById("qs").addEventListener("click",e=>{
+  const h=e.target.closest(".qh");
+  if(h){const li=h.parentElement;const o=!li.classList.contains("open");li.classList.toggle("open",o);h.setAttribute("aria-expanded",o);return}
+});
+
+/* ---------- simulacro ---------- */
+function pick(pool,k,rep){
+  const out=[];const p=[...pool];
+  while(out.length<k&&p.length){const w=p.map(q=>rep?q.a+(q.f.length?2:0):1);const s=w.reduce((a,b)=>a+b,0);let r=Math.random()*s,i=0;while((r-=w[i])>0)i++;out.push(p.splice(Math.min(i,p.length-1),1)[0])}
+  return out;
+}
+function sim(){
+  const rep=document.getElementById("simRep").checked;
+  const mi=pick(ALL.filter(q=>isMicro(q.tema)),3,rep), ma=pick(ALL.filter(q=>q.tema!=="X"&&!isMicro(q.tema)),3,rep);
+  document.getElementById("simList").innerHTML=[...mi,...ma].map(q=>`<li><a href="#${slug(q.id)}">${q.t}</a><span class="id">${q.id}</span></li>`).join("");
+  const s=document.getElementById("sim"); s.hidden=false;
+}
+document.getElementById("btnSim").addEventListener("click",()=>{sim();document.getElementById("sim").scrollIntoView({block:"start"})});
+document.getElementById("btnSim2").addEventListener("click",sim);
+document.querySelectorAll("[data-sim]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{sim()},0)));
+
+/* ---------- rutas ---------- */
+function show(v){
+  document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);
+  const nv=v==="tema"?(isMicro(curTema)?"micro":"macro"):v;
+  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.v===nv){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current")});
+}
+let curTema="7", lastView="inicio";
+function route(){
+  const h=location.hash.slice(1)||"inicio";
+  if(["inicio","micro","macro","finales"].includes(h)){show(h);lastView=h;window.scrollTo(0,0);return}
+  let m=h.match(/^tema-(\d+)$/);
+  if(m&&showTema(m[1])){curTema=m[1];show("tema");lastView="tema";window.scrollTo(0,0);return}
+  m=h.match(/^p-(\d+|X)-(\d+)$/);
+  if(m){
+    show("finales");lastView="finales";
+    document.getElementById("buscar").value="";sel.value="";filt="todas";document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="todas"));renderQs();
+    const li=document.getElementById(h); if(li){li.classList.add("open");li.querySelector(".qh").setAttribute("aria-expanded","true");li.scrollIntoView({block:"start"})}
+    return;
+  }
+  if(lastView==="tema"&&document.getElementById(h)) return; /* ancla dentro del tema */
+  show("inicio");
+}
+window.addEventListener("hashchange",route);
+document.getElementById("toc").addEventListener("click",e=>{const a=e.target.closest("a[data-in]");if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({block:"start"})});
+renderQs();route();
+}
+</script>
+</body>
+</html>

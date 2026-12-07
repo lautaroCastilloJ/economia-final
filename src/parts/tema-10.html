@@ -1,0 +1,79 @@
+<template id="tema-10">
+<h2>Tema 10 · Estimación de la actividad económica (PIB)</h2>
+<p class="intro">Para saber si a un país le va bien o mal, primero hay que medir cuánto produce. Este tema muestra cómo se suma la producción de bienes tan distintos como autos, alimentos y servicios, cómo se separa el crecimiento real de la simple suba de precios, y por qué esa cifra no alcanza para medir el bienestar.</p>
+
+<h3 id="s-variables">Variables macroeconómicas</h3>
+<p>Los <i class="k">“problemas macroeconómicos”</i> que preocupan a una sociedad son tres: la <b>producción</b> del país, el <b>desempleo</b> (falta de empleo para quienes quieren trabajar) y la <b>inflación</b> (la evolución del nivel general de precios). Para estudiarlos se usan <i class="k">“variables macroeconómicas”</i>, que son la suma del valor de actividades de la misma naturaleza.</p>
+<p>¿Se puede medir con exactitud la actividad de un país? La cátedra responde que no: la <i class="k">“contabilidad nacional”</i> sólo permite <b>estimarla</b>. Primero, porque los datos vienen de estadísticas que extrapolan una muestra. Segundo, porque no incluyen la <b>economía sumergida</b> (aunque genere renta), el <b>autoconsumo</b> ni las <b>actividades ilegales</b>. Aun así vale la pena estimarla, porque en principio hay una relación directa entre producción y bienestar: cuanto más produce un país, más ingresos genera.</p>
+
+<h3 id="s-pib">Qué es el PIB</h3>
+<p>El <i class="k">“producto interior bruto”</i> (PIB) es la <b>valoración a precios de mercado de los bienes y servicios finales producidos en un país durante un período determinado de tiempo</b>. Cada parte de la definición importa:</p>
+<ul>
+<li><b>“Valoración a precios de mercado”</b>: para sumar peras con manzanas hace falta una unidad común, y esa unidad es el precio. Si hay 2 peras a $2 y 3 manzanas a $3, la producción vale 2 × $2 + 3 × $3 = $13.</li>
+<li><b>“Bienes y servicios finales”</b>: se suman los bienes terminados, los semielaborados y las materias primas no incorporadas a ningún proceso. Los intermedios no se suman aparte, porque su valor ya está dentro del valor del bien final y se contarían dos veces.</li>
+<li><b>“Producidos en un país”</b>: se cuenta lo producido dentro de las fronteras, sin importar si la empresa es nacional o extranjera. No se incluyen compras de terrenos ni de activos financieros como bonos o acciones, porque no son producción.</li>
+<li><b>“En un período de tiempo determinado”</b>: habitualmente un año. Por eso el PIB es una <b>variable flujo</b>.</li>
+</ul>
+<p>El PIB tampoco incluye actividades que no pasan por el mercado o no tienen precio, como el trabajo doméstico o voluntario. Por eso se critica su uso como indicador de bienestar, aunque guarda relación con él: más producción permite más bienes y mejores servicios de salud o educación.</p>
+{{svg:pib-mide}}
+
+<h3 id="s-real">PIB nominal, PIB real y deflactor</h3>
+<p>El PIB puede crecer porque se produjo más o simplemente porque subieron los precios. Para separar las dos cosas se calcula de dos maneras:</p>
+<div class="eq"><div>PIB nominal (año t) = Σ Pᵢᵗ · qᵢᵗ   (precios del año t)</div><div>PIB real (año t) = Σ Pᵢ⁰ · qᵢᵗ   (precios del año base 0)</div></div>
+<p>El <i class="k">“PIB nominal”</i> valora las cantidades de cada año con los precios de ese mismo año, los precios corrientes. Aumenta cuando suben las cantidades o los precios. El <i class="k">“PIB real”</i> valora las cantidades de cada año con los precios de un año base, precios constantes. Sólo aumenta cuando suben las cantidades. Por eso es el que se usa para medir el crecimiento.</p>
+<p>El ejemplo de la cátedra usa cuatro bienes. En el año 1 las cantidades son las mismas que en el año 0, pero todos los precios se duplican. En el año 2 cambian las cantidades y suben de nuevo los precios:</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Año 0</th><th>Año 1</th><th>Año 2</th></tr></thead>
+<tbody>
+<tr><td>Automóviles</td><td>500 a $3.000.000</td><td>500 a $6.000.000</td><td>625 a $7.000.000</td></tr>
+<tr><td>Alimentos (t)</td><td>20.000 a $15.000</td><td>20.000 a $30.000</td><td>15.000 a $20.000</td></tr>
+<tr><td>Maquinaria</td><td>1.000 a $400.000</td><td>1.000 a $800.000</td><td>1.200 a $1.000.000</td></tr>
+<tr><td>Servicios (h)</td><td>40.000 a $8.000</td><td>40.000 a $16.000</td><td>50.000 a $20.000</td></tr>
+<tr><td><b>PIB nominal</b></td><td>$2.520.000.000</td><td>$5.040.000.000</td><td>$6.875.000.000</td></tr>
+<tr><td><b>PIB real</b> (precios año 0)</td><td>$2.520.000.000</td><td>$2.520.000.000</td><td>$2.980.000.000</td></tr>
+</tbody></table></div>
+<p>En el año 1 el PIB nominal se duplicó, pero el real quedó igual: no se produjo nada más, sólo subieron los precios. En el año 2 el real sí creció, porque cambiaron las cantidades.</p>
+<p>El cociente entre los dos mide justamente cuánto subieron los precios. Es el <i class="k">“deflactor del PIB”</i>, una medida del nivel general de precios:</p>
+<div class="eq"><div>Deflactor del PIB (año t) = PIB nominal (t) / PIB real (t) × 100</div></div>
+<p>En el ejemplo, el deflactor del año 1 es 5.040 / 2.520 × 100 = 200 (los precios se duplicaron) y el del año 2 es 6.875 / 2.980 × 100 ≈ 230,7.</p>
+<p class="ex">Los deflactores y la tasa de crecimiento de abajo los calculamos nosotros con los datos de la tabla.</p>
+<p>Con el PIB real se calcula el indicador más usado para seguir la actividad, la <i class="k">“tasa de crecimiento del PIB”</i>, y el <i class="k">“PIB per cápita”</i>, lo que le tocaría a cada habitante si la producción se repartiera en partes iguales:</p>
+<div class="eq"><div>Tasa de crecimiento (t) = [PIB real (t) − PIB real (t−1)] / PIB real (t−1) × 100</div><div>PIB per cápita = PIB / número de habitantes</div></div>
+<p>En el ejemplo, el crecimiento del año 2 es (2.980 − 2.520) / 2.520 × 100 ≈ 18,3%.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 27</p><img src="img/t10-s27.png" alt="Serie trimestral del PIB argentino a precios de 2004 desde 2004 hasta 2024, con la caída de 2020"></div>
+
+<h3 id="s-enfoques">Los tres enfoques para calcularlo</h3>
+<p>El PIB se puede medir de tres maneras, porque toda producción se vende a alguien y genera ingresos para alguien:</p>
+<ul>
+<li><b><i class="k">“Enfoque de la producción”</i></b>: el valor de todos los bienes finales producidos. En la práctica es difícil saber qué parte de un bien es final y qué parte intermedia, entonces se suma el <b>valor agregado</b> de cada empresa: el valor de su producción menos el de los productos intermedios que compró. Así se evita la doble contabilización.</li>
+<li><b><i class="k">“Enfoque del gasto”</i></b>: el gasto total en esos bienes finales, según quién compra.</li>
+<li><b><i class="k">“Enfoque de la renta”</i></b>: el valor total de los ingresos que reciben quienes participan en la producción.</li>
+</ul>
+<div class="eq"><div>Producción: PIB = Σ (valor de la producción − productos intermedios)</div><div>Gasto: PIB = C + I + G + XN</div><div>Renta: PIB = beneficios + salarios + alquileres + intereses</div></div>
+<p>En el enfoque del gasto, cada letra es un tipo de comprador:</p>
+<ul>
+<li><b>Consumo privado (C)</b>: lo que gastan las familias, en bienes no duraderos (alimentos, ropa), duraderos (autos, electrodomésticos) y servicios (turismo, transporte). No se cuentan los artículos de segunda mano, el autoconsumo ni la economía sumergida. El consumo depende de la renta disponible.</li>
+<li><b>Inversión privada (I)</b>: lo que gastan las empresas en inversión productiva (maquinaria, instalaciones), en vivienda (que construyen y venden a las familias) y en existencias (la producción no vendida se cuenta como si la empresa se la comprara a sí misma).</li>
+<li><b>Compras del Estado (G)</b>: consumo público e inversión pública.</li>
+<li><b>Exportaciones netas (XN = X − M)</b>: lo que compran los extranjeros menos lo que compramos afuera.</li>
+</ul>
+<p>Los tres enfoques miden lo mismo desde puntos de vista distintos (qué se produjo, quién lo compró y quién cobró por producirlo), así que deberían dar el mismo resultado. El informe del INDEC del segundo trimestre de 2024 muestra el enfoque del gasto en la práctica: el PIB cayó 1,7% interanual, con el consumo privado en −9,8% y la inversión en −29,4%, mientras las exportaciones subieron 31,4%.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 25</p><img src="img/t10-s25.png" alt="Informe de avance del nivel de actividad del segundo trimestre de 2024: PIB −1,7%, consumo −9,8%, inversión −29,4%, exportaciones +31,4%, importaciones −22,5%"></div>
+
+<h3 id="s-pnb">PNB, PNN y renta nacional</h3>
+<p>El PIB mide lo que se produce <b>dentro</b> del país. El <i class="k">“producto nacional bruto”</i> (PNB) mide las rentas que se generan a favor de los <b>residentes</b> del país, estén donde estén. Para pasar de uno al otro se restan las rentas de los factores extranjeros en el país (RFEN) y se suman las de los factores nacionales en el extranjero (RFNE). Si a eso se le resta la depreciación del capital, queda el <i class="k">“producto nacional neto”</i> (PNN), a precios de mercado. Y si al PNN se le quitan los impuestos indirectos y se le suman las subvenciones, queda la <i class="k">“renta nacional”</i> (RN), que valora la producción al costo de los factores:</p>
+<div class="eq"><div>PNB = PIB − RFEN + RFNE</div><div>PNN = PNB − depreciación</div><div>RN = PNN − impuestos indirectos + subvenciones</div></div>
+
+<h3 id="s-bienestar">Críticas al PIB y otros indicadores</h3>
+<p>El PIB per cápita se usa mucho como medida de bienestar, pero la cátedra advierte que hay que mirarlo con cuidado porque:</p>
+<ul>
+<li>No tiene en cuenta la <b>depreciación del capital</b>, incluyendo los recursos naturales y el capital humano.</li>
+<li>No tiene en cuenta las <b>externalidades negativas</b>, como la contaminación.</li>
+<li>No tiene en cuenta la <b>distribución del ingreso</b>: dos países con el mismo PIB per cápita pueden vivir muy distinto si uno lo reparte de forma más equitativa.</li>
+<li>No mide actividades que afectan el bienestar pero <b>no generan transacciones</b>, como el trabajo doméstico o voluntario.</li>
+<li>Ignora el <b>endeudamiento externo</b>: si el país se endeuda, el PIB sube hoy pero bajará en el futuro.</li>
+</ul>
+<p>Por eso existen otros indicadores. El más conocido es el <i class="k">“índice de desarrollo humano”</i> (IDH), creado por el Programa de las Naciones Unidas para el Desarrollo (PNUD). No mira sólo los ingresos, sino si el país da a sus habitantes un ambiente donde desarrollar su proyecto de vida. Combina tres variables y va de 0 a 1:</p>
+{{svg:idh}}
+<p>También están el <b>Informe Mundial de la Felicidad</b> de las Naciones Unidas, basado en la encuesta de Gallup (que mide factores como el PIB per cápita, la esperanza de vida, el apoyo social, la libertad para decidir, la generosidad y la percepción de corrupción), la <b>Felicidad Nacional Bruta</b> de Bután, con un cuestionario de 180 preguntas sobre nueve dimensiones (bienestar psicológico, uso del tiempo, comunidad, cultura, salud, educación, medio ambiente, nivel de vida y gobierno), y el <b>Índice para una Vida Mejor</b> de la OCDE, con 11 temas que cada persona pondera según su importancia.</p>
+</template>

@@ -1,0 +1,86 @@
+<template id="tema-11">
+<h2>Tema 11 · Inflación</h2>
+<p class="intro">Este tema junta casi todo lo anterior. El IPC usa la idea de canasta y de precios del Tema 3, el deflactor viene del PIB del Tema 10 y una de las causas principales de la inflación es la emisión del Tema 9. La cátedra abre con Keynes: no hay forma más segura de destruir las bases de una sociedad que echar a perder su moneda.</p>
+
+<h3 id="s-definicion">Qué es la inflación</h3>
+<p>Los manuales definen a la <i class="k">“inflación”</i> como <b>un proceso de suba continuada en el nivel general de precios de la economía</b>. Las tres partes de la definición importan:</p>
+<ul>
+<li><b>Proceso</b> y <b>suba continuada</b>: es <i class="k">“persistente en el tiempo”</i>. Una suba única y aislada (por ejemplo, un aumento de las naftas un mes) no es inflación; tiene que ser recurrente.</li>
+<li><b>Nivel general de precios</b>: es <i class="k">“generalizada”</i>. Que suba un producto no es inflación; tiene que subir el promedio de todos los precios.</li>
+</ul>
+<p>La cátedra aclara que no hay que confundir <b>suba de precios con precios altos</b>. Un país puede tener precios altos y estables (sin inflación) y otro precios bajos que suben todos los meses (con inflación). Lo opuesto, la <b>deflación</b>, es la baja generalizada de precios; según Keynes es dañina porque frena la producción, mientras que la inflación lo es por cómo redistribuye la riqueza.</p>
+<p>El <i class="k">“nivel general de precios”</i> (NGP) es una medida que representa los precios de todos los bienes. Hay dos formas principales de medirlo: el <b>índice de precios al consumidor</b> (IPC) y el <b>deflactor del PIB</b>. La <i class="k">“tasa de inflación”</i> es el ritmo al que crece.</p>
+
+<h3 id="s-ipc">El índice de precios al consumidor</h3>
+<p>El <i class="k">“índice de precios al consumidor”</i> (IPC) mide la variación de los precios de los bienes y servicios representativos del gasto de consumo de los hogares, comparados con los precios de un año base. En Argentina lo calcula el INDEC desde julio de 2017 para el total nacional y seis regiones (Gran Buenos Aires, Pampeana, Noreste, Noroeste, Cuyo y Patagonia).</p>
+<p>Para saber qué compran los hogares se hace la <b>Encuesta Nacional de Gastos de los Hogares</b>. De ahí sale la canasta y el peso de cada rubro: alimentos y bebidas, vestimenta, vivienda y servicios, transporte, salud, educación, recreación y otros. El IPC es una <b>media ponderada</b> de los precios, donde cada bien pesa según lo que gasta en él la familia promedio:</p>
+<div class="eq"><div>IPC = g₁ · P₁ᵗ/P₁⁰ + g₂ · P₂ᵗ/P₂⁰ + … + gₙ · Pₙᵗ/Pₙ⁰</div></div>
+<p>Donde gᵢ es la ponderación de cada bien, Pᵢᵗ su precio en el año t y Pᵢ⁰ en el año base. El ejemplo de la cátedra:</p>
+<div class="tbl"><table>
+<thead><tr><th>Bien</th><th>Peso en el gasto</th><th>Año 0</th><th>Año 1</th><th>Año 2</th></tr></thead>
+<tbody>
+<tr><td>Alimentos</td><td>30%</td><td>$400</td><td>$350</td><td>$450</td></tr>
+<tr><td>Vestido</td><td>25%</td><td>$10.000</td><td>$12.000</td><td>$11.000</td></tr>
+<tr><td>Vivienda</td><td>35%</td><td>$60.000</td><td>$80.000</td><td>$100.000</td></tr>
+<tr><td>Ocio</td><td>10%</td><td>$800</td><td>$1.200</td><td>$1.200</td></tr>
+<tr><td><b>IPC</b></td><td></td><td><b>100</b></td><td><b>118</b></td><td><b>135</b></td></tr>
+</tbody></table></div>
+<p>Por ejemplo, el IPC del año 1 es 30% · 350/400 + 25% · 12.000/10.000 + 35% · 80.000/60.000 + 10% · 1.200/800 ≈ 118. Fijate que los alimentos bajaron, pero como la vivienda pesa mucho y subió 33%, el índice sube igual.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 13</p><img src="img/t11-s13.png" alt="IPC de agosto de 2024: 4,2% mensual, 236,7% interanual y 94,8% acumulado, con la variación de cada una de las 12 divisiones"></div>
+
+<h3 id="s-medir">La tasa de inflación y el deflactor</h3>
+<p>La tasa de inflación de un año es el aumento porcentual del nivel general de precios en ese año. Se puede medir con el IPC o con el deflactor del PIB (PIB nominal / PIB real × 100, del Tema 10):</p>
+<div class="eq"><div>Tasa de inflación (t) = [IPC (t) − IPC (t−1)] / IPC (t−1) × 100</div><div>Tasa de inflación (t) = [Deflactor (t) − Deflactor (t−1)] / Deflactor (t−1) × 100</div></div>
+<p>En el ejemplo, la inflación del año 1 fue (118 − 100) / 100 = 18%, y la del año 2, (135 − 118) / 118 ≈ 14,4%.</p>
+<p class="ex">Las dos tasas del ejemplo las calculamos nosotros con los IPC de la cátedra.</p>
+<p>Las dos medidas no dan lo mismo, porque miden canastas distintas:</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>IPC</th><th>Deflactor del PIB</th></tr></thead>
+<tbody>
+<tr><td>Qué bienes incluye</td><td>Una canasta fija de bienes y servicios de consumo de los hogares</td><td>Todos los bienes y servicios finales producidos en el país</td></tr>
+<tr><td>Importados</td><td>Los incluye si los consumen los hogares</td><td>No los incluye (sólo producción nacional)</td></tr>
+<tr><td>Bienes de inversión y del Estado</td><td>No los incluye</td><td>Los incluye</td></tr>
+<tr><td>Ponderaciones</td><td>Fijas, las del año base</td><td>Cambian, porque usan las cantidades de cada año</td></tr>
+<tr><td>Frecuencia</td><td>Mensual</td><td>Trimestral o anual, con el PIB</td></tr>
+</tbody></table></div>
+<p>La cátedra marca otra diferencia: el IPC <b>no es lo mismo que el costo de vida</b>. El IPC mide cuánto cuestan las <b>mismas cantidades</b> de los <b>mismos bienes</b>. El costo de vida mide cuánto cuesta mantener el <b>mismo nivel de vida</b>, y eso incluye que la gente cambia su canasta cuando cambian los precios (por ejemplo, reemplaza carne por pollo).</p>
+
+<h3 id="s-poder">Poder adquisitivo y tasa de interés real</h3>
+<p>Para saber qué se puede comprar realmente con un salario hay que descontar la inflación. El <i class="k">“salario real”</i> se calcula dividiendo el salario nominal por el IPC:</p>
+<div class="eq"><div>Salario real (t) = Salario nominal (t) / IPC (t) × 100</div></div>
+<div class="tbl"><table>
+<thead><tr><th>Año</th><th>Salario nominal</th><th>IPC</th><th>Salario real</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>$45.000</td><td>100</td><td>$45.000</td></tr>
+<tr><td>1</td><td>$50.000</td><td>118</td><td>$42.372</td></tr>
+<tr><td>2</td><td>$55.000</td><td>135</td><td>$40.740</td></tr>
+</tbody></table></div>
+<p>El salario nominal subió todos los años, pero menos que los precios, así que el salario real cayó: con más pesos se compran menos cosas. Lo mismo pasa con los préstamos. Lo que realmente paga el deudor y recibe el acreedor es la <i class="k">“tasa de interés real”</i>:</p>
+<div class="eq"><div>Tasa de interés real = tasa de interés nominal − tasa de inflación</div></div>
+<div class="fig"><p class="src">Cátedra · diapositiva 22</p><img src="img/t11-s22.png" alt="Inflación mensual y variación de los salarios de 2016 a 2024, con el pico de 25,5% de diciembre de 2023"></div>
+<p>La cátedra recuerda también la historia argentina: Rodrigazo, Tablita, Plan Austral, Plan Primavera, hiperinflación, Plan Bonex, Tequila, crisis de 2001. Y algunas reglas de Martín Lousteau: desde 1900 estuvimos uno de cada tres años en recesión, y en los últimos 25 años hubo diez recesiones.</p>
+
+<h3 id="s-causas">Causas de la inflación</h3>
+<p>La cátedra distingue cuatro causas:</p>
+<ul>
+<li><b><i class="k">“Inflación por demanda”</i></b>: la demanda crece más rápido que la oferta. Pasa cuando la economía ya usa casi todos sus factores y no puede producir más (estamos sobre la FPP del Tema 2). Más demanda con la misma oferta sube los precios.</li>
+<li><b><i class="k">“Inflación por costos”</i></b>: suben los costos de producción (materias primas, mano de obra, impuestos) y las empresas lo trasladan al precio final. Es la oferta desplazándose a la izquierda del Tema 3.</li>
+<li><b><i class="k">“Inflación autoconstruida”</i></b>: los productores esperan que los precios suban en el futuro y los suben antes para anticiparse, lo que termina provocando la inflación que esperaban. Son las expectativas.</li>
+<li><b>Por el aumento de la base monetaria</b>: si se emite más dinero del que la economía necesita, la demanda crece más rápido que la oferta de bienes y los precios suben. El ejemplo histórico es la España de los siglos XVI y XVII: los metales que llegaban de América no la hicieron más rica sino que subieron todos los precios.</li>
+</ul>
+<div class="fig"><p class="src">Cátedra · diapositiva 27</p><img src="img/t11-s27.png" alt="Las causas de la inflación: inflación de demanda cuando se usan casi todos los factores o cuando se imprime mucho dinero"></div>
+
+<h3 id="s-efectos">Efectos: ganadores y perdedores</h3>
+<p>La cátedra enumera los <i class="k">“efectos negativos de la inflación”</i>:</p>
+<ul>
+<li>Desplaza riqueza de los <b>acreedores</b> a los <b>deudores</b>, porque las deudas se devuelven con pesos que valen menos. Acá aparece la <i class="k">“ilusión monetaria”</i>: actuar mirando variables nominales sin considerar las reales.</li>
+<li>Quienes reciben <b>rentas fijas</b> (salarios, jubilaciones) pierden poder adquisitivo.</li>
+<li>Aumentan los <b>ingresos fiscales</b> (IVA, Ganancias, Bienes Personales) cuando los impuestos no están indexados.</li>
+<li><b>Distorsiona los precios relativos</b>: como no todos los precios suben al mismo ritmo, se pierde la señal que dan los precios.</li>
+<li>Aumenta el <b>riesgo y la incertidumbre</b>, lo que encarece el dinero (suben las tasas).</li>
+<li><b>Desalienta la inversión productiva</b>.</li>
+</ul>
+<div class="fig"><p class="src">Cátedra · diapositiva 29</p><img src="img/t11-s29.png" alt="Ganadores de la inflación: el Estado y los que piden prestado; perdedores: ahorradores, prestamistas, pensionistas y trabajadores"></div>
+<p>El Estado gana además por el <i class="k">“impuesto inflacionario”</i> y el <i class="k">“señoreaje”</i>. Cuando el Banco Central emite y suben los precios, quienes tienen billetes en su poder (en su activo) pueden comprar menos, mientras que el Estado, que tiene los billetes en su pasivo y es el único que puede imprimirlos, mantiene intacto su poder de compra. Funciona como un impuesto que nadie votó, cobrado a quienes tienen pesos.</p>
+<div class="fig"><p class="src">Cátedra · diapositiva 21</p><img src="img/t11-s21.png" alt="Inflación mensual en Argentina de 2016 a 2024, con un pico de 25,5% y una baja a 4,2%"></div>
+</template>
