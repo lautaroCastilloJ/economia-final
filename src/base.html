@@ -17,7 +17,7 @@
    COLOUR  papel blanco, tinta azul birome #1d3fbf como campo dominante, rojo corrección #d0342c para ★ y lo clave; de noche, el mismo azul profundo
    TYPE    Schibsted Grotesk para títulos e interfaz, Literata para leer teoría y respuestas
    LAYOUT  laptop: banda azul con título a la izquierda y la hoja a la derecha; teoría con índice lateral fijo; teléfono: título, hoja, botones, una columna */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101217);--ink:light-dark(#151a26,#e8e9ee);--mut:light-dark(#566070,#a2a8b4);--line:light-dark(#e1e4ea,#272c37);--soft:light-dark(#f3f5f9,#181b23);--band:light-dark(#1d3fbf,#1a2f86);--acc:light-dark(#1d3fbf,#93a9ff);--red:light-dark(#d0342c,#ff786c);--paper:#fffefa;--pink:#1b1f2a;--rule:#dbe3f2;--press:light-dark(#e6eaf2,#222733);--eo:cubic-bezier(.23,1,.32,1)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101217);--ink:light-dark(#151a26,#e8e9ee);--mut:light-dark(#566070,#a2a8b4);--line:light-dark(#e1e4ea,#272c37);--soft:light-dark(#f3f5f9,#181b23);--band:light-dark(#1d3fbf,#1a2f86);--acc:light-dark(#1d3fbf,#93a9ff);--red:light-dark(#d0342c,#ff786c);--paper:#fffefa;--pink:#1b1f2a;--rule:#dbe3f2;--press:light-dark(#e6eaf2,#222733);--seg:light-dark(#ffffff,#2a2f3b);--eo:cubic-bezier(.23,1,.32,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -32,13 +32,17 @@ a{color:var(--acc)}
 .btn:active{transform:scale(.97)}
 .btn.solid{background:#fff;color:#1d3fbf;border-color:#fff}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.btn:active,.chip:active{transform:none!important}.qb,.q.open .qb{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.btn:active,.chip:active{transform:none!important}.qb,.q.open .qb,.seg-pill{transition:none!important}.chev{transition:color 160ms ease!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);transition:box-shadow 200ms ease}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.top{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}}
+.top.scrolled{box-shadow:0 1px 0 var(--line)}
+@media (prefers-reduced-transparency:reduce){.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--ink)}}
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .brand{font:700 18px "Schibsted Grotesk",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand span{color:var(--red)}
@@ -240,10 +244,14 @@ th{font-weight:700;background:var(--soft)}
 <!-- ===================== FINALES ===================== -->
 <style>
 .tools{display:grid;gap:14px;margin-bottom:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14.5px "Schibsted Grotesk",sans-serif;cursor:pointer;transition:transform 160ms var(--eo),border-color 160ms ease,background-color 160ms ease}
-.chip:active{transform:scale(.97)}
-.chip[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg));color:var(--acc)}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;gap:2px;justify-self:start;max-width:100%;padding:4px;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.seg-pill{position:absolute;top:0;left:0;border-radius:10px;background:var(--seg);box-shadow:0 1px 2px rgba(0,0,0,.12),0 3px 10px -3px rgba(0,0,0,.12);pointer-events:none;transition:transform 300ms var(--eo),width 300ms var(--eo),height 300ms var(--eo)}
+.seg-pill.snap{transition:none}
+.chip{position:relative;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:600 14.5px "Schibsted Grotesk",sans-serif;white-space:nowrap;cursor:pointer;transition:color 160ms ease,opacity 160ms ease}
+.chip[aria-pressed=true]{color:var(--acc)}
+.chip[aria-pressed=false]:active{opacity:.55}
+@media (hover:hover) and (pointer:fine){.chip[aria-pressed=false]:hover{color:var(--ink)}}
+@media (max-width:700px){.seg{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));justify-self:stretch}.chip{white-space:normal;line-height:1.2}}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em) auto;gap:10px}
 .frow input,.frow select{min-height:46px;font:16px "Schibsted Grotesk",sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .frow .btn{color:var(--acc)}
@@ -257,7 +265,7 @@ th{font-weight:700;background:var(--soft)}
 .sim .acts .btn{color:var(--acc)}
 .qs{list-style:none;margin:0 0 64px;padding:0;border-top:1px solid var(--line)}
 .q{border-bottom:1px solid var(--line)}
-.qh{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:6px 14px;width:100%;padding:18px 4px;cursor:pointer;transition:background-color 160ms ease}
+.qh{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3.2em minmax(0,1fr) 20px;gap:6px 14px;width:100%;padding:18px 4px;cursor:pointer;transition:background-color 160ms ease}
 @media (hover:hover) and (pointer:fine){.qh:hover{background:var(--soft)}}
 .qh:active{background:var(--press)}
 .qh:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
@@ -265,7 +273,9 @@ th{font-weight:700;background:var(--soft)}
 .qt{font-size:16.5px;line-height:1.45}
 .qm{grid-column:2;font:500 13.5px "Schibsted Grotesk",sans-serif;color:var(--mut)}
 .qm .star{color:var(--red);font-weight:700}
-@media (max-width:600px){.qh{grid-template-columns:2.8em minmax(0,1fr)}}
+.chev{grid-column:3;grid-row:1;width:20px;height:20px;margin-top:3px;color:var(--mut);transition:transform 180ms var(--eo),color 160ms ease}
+.q.open .chev{transform:rotate(180deg);color:var(--acc);transition-duration:240ms,160ms}
+@media (max-width:600px){.qh{grid-template-columns:2.8em minmax(0,1fr) 20px}}
 .qb{display:grid;grid-template-rows:0fr;transition:grid-template-rows 180ms var(--eo)}
 .q.open .qb{grid-template-rows:1fr;transition-duration:240ms}
 .qb>div{overflow:hidden;opacity:0;transition:opacity 140ms ease}
@@ -287,7 +297,8 @@ th{font-weight:700;background:var(--soft)}
   <div class="wrap vhead"><h2>Exámenes finales</h2><p class="lead">Las 68 preguntas del banco unificado, ordenadas por tema. Cada respuesta ocupa media carilla y con el gráfico completa una.</p></div>
   <div class="wrap">
     <div class="tools">
-      <div class="chips" role="group" aria-label="Filtros">
+      <div class="seg" role="group" aria-label="Filtros">
+        <span class="seg-pill snap" aria-hidden="true"></span>
         <button class="chip" data-f="todas" aria-pressed="true">Todas</button>
         <button class="chip" data-f="rep" aria-pressed="false">★ Muy repetidas</button>
         <button class="chip" data-f="fin" aria-pressed="false">Tomadas en finales</button>
@@ -383,11 +394,19 @@ function showTema(n){
 const sel=document.getElementById("selTema");
 sel.innerHTML+=BANCO.temas.map(t=>`<option value="${t.n}">${t.n==="X"?"Fuera de las diapositivas":"Tema "+t.n+" · "+t.nombre}</option>`).join("");
 let filt="todas";
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const EO="cubic-bezier(.23,1,.32,1)";
+/* control segmentado: la píldora se desliza hasta el filtro elegido */
+const seg=document.querySelector(".seg"),pill=seg.querySelector(".seg-pill");
+function placePill(){const b=seg.querySelector('.chip[aria-pressed="true"]');if(!b||!b.offsetWidth)return;pill.style.width=b.offsetWidth+"px";pill.style.height=b.offsetHeight+"px";pill.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}
+function snapPill(){pill.classList.add("snap");placePill();pill.offsetWidth;pill.classList.remove("snap")}
+new ResizeObserver(snapPill).observe(seg);
+if(document.fonts)document.fonts.ready.then(snapPill);
 function qItem(q){
   const R=RESP[q.id];
   const meta=[q.a>=4?`<span class="star">★ Muy repetida</span>`:"",q.f.length?"Tomada en: "+fin(q):"Del banco de resúmenes",`Tema ${q.tema==="X"?"fuera de las diapositivas":q.tema}`].filter(Boolean).join(" · ");
   const body=R?`<p class="lbl">Respuesta</p>${R.r}${R.f.map(([n,a])=>F(n,a)).join("")}<details class="ins"><summary>Insight: el porqué de fondo</summary>${R.i}</details>`:`<p class="pend">La respuesta de esta pregunta se arma en la próxima etapa. Mientras tanto, intentá responderla con la teoría del tema.</p>`;
-  return `<li class="q" id="${slug(q.id)}" data-id="${q.id}"><button class="qh" aria-expanded="false"><span class="qid">${q.id}</span><span class="qt">${q.t}</span><span class="qm">${meta}</span></button><div class="qb"><div><div class="sheet ans">${body}<div class="qa">${q.tema!=="X"?`<a href="#tema-${q.tema}">Ver la teoría del Tema ${q.tema} →</a>`:""}</div></div></div></div></li>`;
+  return `<li class="q" id="${slug(q.id)}" data-id="${q.id}"><button class="qh" aria-expanded="false"><span class="qid">${q.id}</span><span class="qt">${q.t}</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="qm">${meta}</span></button><div class="qb"><div><div class="sheet ans">${body}<div class="qa">${q.tema!=="X"?`<a href="#tema-${q.tema}">Ver la teoría del Tema ${q.tema} →</a>`:""}</div></div></div></div></li>`;
 }
 function renderQs(){
   const txt=document.getElementById("buscar").value.trim().toLowerCase();
@@ -396,7 +415,7 @@ function renderQs(){
   document.getElementById("qs").innerHTML=list.map(qItem).join("")||`<li style="padding:24px 4px;color:var(--mut)">No hay preguntas con ese filtro.</li>`;
   document.getElementById("count").textContent=`${list.length} ${list.length===1?"pregunta":"preguntas"}`;
 }
-document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{filt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));renderQs()}));
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{filt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));placePill();renderQs()}));
 document.getElementById("buscar").addEventListener("input",renderQs);
 sel.addEventListener("change",renderQs);
 document.getElementById("qs").addEventListener("click",e=>{
@@ -410,19 +429,40 @@ function pick(pool,k,rep){
   while(out.length<k&&p.length){const w=p.map(q=>rep?q.a+(q.f.length?2:0):1);const s=w.reduce((a,b)=>a+b,0);let r=Math.random()*s,i=0;while((r-=w[i])>0)i++;out.push(p.splice(Math.min(i,p.length-1),1)[0])}
   return out;
 }
-function sim(){
+function sim(src){
   const rep=document.getElementById("simRep").checked;
   const mi=pick(ALL.filter(q=>isMicro(q.tema)),3,rep), ma=pick(ALL.filter(q=>q.tema!=="X"&&!isMicro(q.tema)),3,rep);
-  document.getElementById("simList").innerHTML=[...mi,...ma].map(q=>`<li><a href="#${slug(q.id)}">${q.t}</a><span class="id">${q.id}</span></li>`).join("");
-  const s=document.getElementById("sim"); s.hidden=false;
+  const list=document.getElementById("simList");
+  list.innerHTML=[...mi,...ma].map(q=>`<li><a href="#${slug(q.id)}">${q.t}</a><span class="id">${q.id}</span></li>`).join("");
+  const s=document.getElementById("sim"); const first=s.hidden; s.hidden=false;
+  if(first){
+    /* la hoja aparece desde el botón que la pidió */
+    const sh=s.querySelector(".sheet");let ox="50%";
+    if(src){const b=src.getBoundingClientRect(),r=sh.getBoundingClientRect();ox=Math.round(b.left+b.width/2-r.left)+"px"}
+    sh.style.transformOrigin=ox+" 0";
+    sh.animate(RM.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"translateY(-8px) scale(.97)"},{opacity:1,transform:"none"}],{duration:300,easing:EO});
+  }else{
+    /* otro simulacro: las consignas nuevas entran con un desenfoque breve */
+    list.animate([{opacity:.25,filter:"blur(2px)"},{opacity:1,filter:"blur(0)"}],{duration:220,easing:"ease-out"});
+  }
 }
-document.getElementById("btnSim").addEventListener("click",()=>{sim();document.getElementById("sim").scrollIntoView({block:"start"})});
-document.getElementById("btnSim2").addEventListener("click",sim);
+document.getElementById("btnSim").addEventListener("click",e=>{sim(e.currentTarget);document.getElementById("sim").scrollIntoView({block:"start"})});
+document.getElementById("btnSim2").addEventListener("click",()=>sim());
 document.querySelectorAll("[data-sim]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{sim()},0)));
 
 /* ---------- rutas ---------- */
+/* profundidad de cada vista: al bajar un nivel la vista entra desde la derecha, al subir desde la izquierda, entre hermanas solo se funde */
+const DEPTH={inicio:0,micro:1,macro:1,finales:1,tema:2};
+let curView=null,curKey=null;
+function enterView(el,d){
+  const x=RM.matches?0:Math.sign(d)*40;
+  el.animate(x?[{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:"none"}]:[{opacity:0},{opacity:1}],{duration:x?320:180,easing:x?"cubic-bezier(.32,.72,0,1)":"ease-out"});
+}
 function show(v){
+  const key=v==="tema"?"tema-"+curTema:v;
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);
+  if(curView!==null&&key!==curKey)enterView(document.querySelector(`.view[data-view="${v}"]`),DEPTH[v]-DEPTH[curView]);
+  curView=v;curKey=key;
   const nv=v==="tema"?(isMicro(curTema)?"micro":"macro"):v;
   document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.v===nv){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current")});
 }
@@ -435,7 +475,7 @@ function route(){
   m=h.match(/^p-(\d+|X)-(\d+)$/);
   if(m){
     show("finales");lastView="finales";
-    document.getElementById("buscar").value="";sel.value="";filt="todas";document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="todas"));renderQs();
+    document.getElementById("buscar").value="";sel.value="";filt="todas";document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="todas"));placePill();renderQs();
     const li=document.getElementById(h); if(li){li.classList.add("open");li.querySelector(".qh").setAttribute("aria-expanded","true");li.scrollIntoView({block:"start"})}
     return;
   }
@@ -445,6 +485,10 @@ function route(){
 window.addEventListener("hashchange",route);
 document.getElementById("toc").addEventListener("click",e=>{const a=e.target.closest("a[data-in]");if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({block:"start"})});
 renderQs();route();
+/* barra de vidrio: la línea inferior aparece solo cuando hay contenido pasando por debajo */
+const hdr=document.querySelector(".top");let tick=0;
+const edge=()=>{tick=0;hdr.classList.toggle("scrolled",scrollY>4)};
+addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(edge)},{passive:true});edge();
 document.addEventListener("touchstart",()=>{},{passive:true}); /* iOS Safari solo aplica :active si hay un listener de touchstart */
 }
 </script>
