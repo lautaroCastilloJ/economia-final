@@ -17,7 +17,7 @@ def fpp(ox,oy,rx,ry,col,lab,dash=False,ang=38):
 def yon(ox,oy,rx,ry,x): return oy-ry*math.sqrt(max(0,1-((x-ox)/rx)**2))
 S={}
 # 2.4 pivote por mejora tecnológica en vestidos
-ox,oy=48,228; svg=head(380,262,"FPP que gira hacia afuera sobre el eje de vestidos")+axes(ox,oy,310,200,"Vestidos","Alimentos")
+ox,oy=48,228; svg=head(380,262,"FPP que se desplaza hacia el exterior por el lado de los vestidos")+axes(ox,oy,310,200,"Vestidos","Alimentos")
 svg+=fpp(ox,oy,180,165,INK,"FPP1",ang=62)+fpp(ox,oy,285,165,BLUE,"FPP2",ang=38)
 x=ox+110; y1=yon(ox,oy,180,165,x); y2=yon(ox,oy,285,165,x)
 svg+=f'<path d="M{x},{oy} V{y2}" stroke="{GR}" stroke-dasharray="4 4"/><path d="M{ox},{y1} H{x}" stroke="{GR}" stroke-dasharray="4 4"/><path d="M{ox},{y2} H{x}" stroke="{GR}" stroke-dasharray="4 4"/>'
